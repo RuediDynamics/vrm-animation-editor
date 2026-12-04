@@ -4,19 +4,18 @@ Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Ne
 
 ## 2026-12-04 – Tech-Stack: Svelte und Rust
 
-- **Im Team entschieden:** Das Frontend wird mit **Svelte** gebaut. Ein Backend, falls wir eins brauchen, wird in **Rust** geschrieben.
+- **Im Team entschieden:** Das Frontend wird mit **Svelte** gebaut. Ein Backend, falls wir eins brauchen, wird in **Rust** mit dem Framework **Axum** geschrieben.
 - In `docs/PLAN.md` eingetragen: neuer Abschnitt „Entschieden“ oben, Tech-Stack-Tabelle angepasst (UI, Zustand, Routing, Backend). Der bisherige Vorschlag Node.js + Express/Fastify ist damit ersetzt.
 - Folge für das Datenmodell: Es gibt es dann in Rust und in TypeScript. Im Plan steht als Vorschlag, die TS-Typen aus den Rust-Structs zu generieren (`ts-rs`).
 
 **Offen:**
 - Brauchen wir überhaupt ein Backend? Vorgabe des Moduls klären.
 - SvelteKit im SPA-Modus oder reines Svelte mit Router?
-- Rust-Framework (z. B. Axum oder Actix Web).
 - Weiter offen aus `docs/PLAN.md`: Rollenverteilung, Benutzerkonten, ob `.vrma`-Export Pflicht wird.
 
 ### Hinweise für Claude
 
-- Frontend-Code in Svelte schreiben, nicht in React. Backend-Code in Rust, nicht in Node.js.
+- Frontend-Code in Svelte schreiben, nicht in React. Backend-Code in Rust mit Axum, nicht in Node.js.
 
 ## 2026-12-04 – Team-Dateien und CLAUDE.md
 

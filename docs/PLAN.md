@@ -10,7 +10,7 @@ Mockup (klickbar, Browser): https://claude.ai/artifact/QLNh7er3e3qfGpK2aP3an7
 | Datum | Entscheidung |
 |---|---|
 | 04.12.2026 | Frontend mit **Svelte** |
-| 04.12.2026 | Backend in **Rust**, falls wir eins brauchen |
+| 04.12.2026 | Backend in **Rust** mit **Axum**, falls wir eins brauchen |
 
 ## 1. Vorgehen in Kürze
 
@@ -69,7 +69,7 @@ Avatare erstellen oder verändern (Mesh, Texturen, Bone-Struktur).
 | UI | **Svelte** (entschieden 04.12.) | Panels, Timeline und Zustand sauber trennbar |
 | Zustand | ein zentraler Store (Svelte-Stores/Runes oder eigener) | Grundlage für Undo/Redo und Speichern |
 | Routing | SvelteKit im SPA-Modus oder Svelte + Router (noch offen) | eigene URLs für Start und Editor |
-| Backend | **Rust**, falls ein Backend gebraucht wird (entschieden 04.12.); Framework noch offen, z. B. Axum oder Actix Web | Datenmodell gibt es dann in Rust und TypeScript, z. B. TS-Typen aus den Rust-Structs generieren (`ts-rs`) |
+| Backend | **Rust + Axum**, falls ein Backend gebraucht wird (entschieden 04.12.) | Datenmodell gibt es dann in Rust und TypeScript, z. B. TS-Typen aus den Rust-Structs generieren (`ts-rs`) |
 | Datenbank / Dateien | SQLite (Projekte als JSON-Spalte) + Ordner für hochgeladene `.vrm` | ohne eigenen DB-Server, reicht für den Umfang |
 | Client-Speicher | IndexedDB | Autosave, Zwischenstand ohne Netz |
 | Deployment | Docker-Image (Frontend-Build + API) auf einem Server, z. B. Hochschulserver, Render oder Railway | Präsentation per Link |
