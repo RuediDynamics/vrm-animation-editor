@@ -25,4 +25,4 @@ Nicht Teil der Aufgabe ist das Erstellen oder Verändern der Avatare selbst. Vis
 
 - Niklas (@MrSpock222)
 - Noah (@notschge)
-- @niklas7986
+- Niklas (@niklas7986)
