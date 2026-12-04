@@ -1,0 +1,98 @@
+# VRM-Animationseditor – Repo-Setup & Branch-Regeln
+
+Stand: 04.12.2026 · eingerichtet von @MrSpock222 mit Claude Code
+
+Repo: [RuediDynamics/vrm-animation-editor](https://github.com/RuediDynamics/vrm-animation-editor)
+
+## Kurzfassung
+
+- **`dev` ist der Standard-Branch.** Klone, neue Branches und PRs starten automatisch von `dev`.
+- **`main` ist geschützt.** Änderungen kommen nur per Pull Request rein, und eine andere Person aus dem Team muss zustimmen.
+- **Das Repo ist öffentlich.** Grund steht weiter unten.
+
+## Branches
+
+| Branch | Rolle | Schutz |
+|---|---|---|
+| `dev` | Standard-Branch, hier wird entwickelt | keiner, direkte Pushes sind erlaubt |
+| `main` | stabiler Stand | geschützt (siehe unten) |
+
+## Regeln für `main`
+
+| Einstellung | Wert |
+|---|---|
+| Pull Request vor dem Merge | Pflicht, direkte Pushes werden abgelehnt |
+| Benötigte Approvals | **1** |
+| Eigener PR selbst freigeben | nicht möglich (GitHub-Standard), also muss jemand anderes zustimmen |
+| Neue Commits nach einem Approval | Approval verfällt, es braucht eine neue Review |
+| Gilt auch für Admins | **ja**, auch @MrSpock222 und @Notschge kommen nicht drum herum |
+| Force-Push | gesperrt |
+| Branch löschen | gesperrt |
+| Status-Checks / CI | noch keine (es gibt noch kein CI) |
+| Code Owners | nicht aktiv |
+
+### „Menschliches Review“
+
+- GitHub Actions darf in diesem Repo **keine PRs freigeben** (`can_approve_pull_request_reviews: false`). Das Standard-Token für Workflows hat nur Leserechte.
+- Ein gültiges Approval kann also nur von einer Person mit Schreibrechten kommen.
+
+### So kommt etwas nach `main`
+
+1. PR von `dev` (oder einem anderen Branch) nach `main` öffnen.
+2. Ein anderes Teammitglied reviewt und klickt auf **Approve**.
+3. Danach lässt sich der PR mergen. Kommen vorher noch Commits dazu, muss jemand erneut zustimmen.
+
+## Team & Rechte
+
+| Person | GitHub | Rolle im Repo |
+|---|---|---|
+| Niklas | @MrSpock222 | Admin |
+| Niklas | @niklas7986 | Write |
+| Noah | @Notschge | Admin |
+
+## Warum das Repo öffentlich ist
+
+Die Organisation `RuediDynamics` ist im **GitHub-Free-Plan**. Bei privaten Repos gibt es dort weder Branch Protection noch Rulesets, die API antwortet mit 403. Zur Wahl standen:
+
+- Org auf **GitHub Team** upgraden (ca. 4 $ pro Person und Monat), Repo bleibt privat
+- **Repo öffentlich machen**, Schutz kostenlos ← **so entschieden**
+
+Vorher wurde die komplette Git-Historie geprüft. Sie enthielt nur die `README.md`, keine Secrets, und die Commit-Mails sind GitHub-noreply-Adressen.
+
+**Folgen:**
+- Jeder kann Code, Issues, PRs und die Historie sehen, auch andere Teams aus dem Modul.
+- **Keine Secrets committen** (API-Keys, `.env`, Passwörter). Auch wenn sie später gelöscht werden, bleiben sie in der Historie öffentlich.
+- **Wird das Repo wieder privat gestellt, fällt der Schutz von `main` weg**, solange die Org nicht auf Team upgegradet ist.
+
+## Notfall: direkt an `main` ran
+
+Ein Admin kann den Schutz kurz abschalten: GitHub → Settings → Branches → Regel für `main` bearbeiten oder löschen. **Danach wieder einschalten.** Mit der GitHub CLI geht das so:
+
+```bash
+gh api -X PUT repos/RuediDynamics/vrm-animation-editor/branches/main/protection --input - <<'EOF'
+{
+  "required_status_checks": null,
+  "enforce_admins": true,
+  "required_pull_request_reviews": {
+    "required_approving_review_count": 1,
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": false,
+    "require_last_push_approval": false
+  },
+  "restrictions": null,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "required_linear_history": false,
+  "required_conversation_resolution": false
+}
+EOF
+```
+
+## Hinweise für Claude
+
+Gilt für alle Claude-Sessions in diesem Projekt:
+
+- **Nie direkt auf `main` pushen und nie PRs nach `main` mergen.** `main` braucht ein menschliches Approval von einem anderen Teammitglied.
+- Neue Branches von `dev` abzweigen. PRs standardmäßig gegen `dev` öffnen, es sei denn, jemand will ausdrücklich nach `main`.
+- Das Repo ist **öffentlich**. Keine Secrets, Tokens, `.env`-Dateien oder privaten Daten committen.
+- Branch-Schutz und Sichtbarkeit nicht ohne ausdrückliche Anweisung ändern. Wird das Repo privat gestellt, verschwindet der Schutz (Free-Plan). Vorher darauf hinweisen.
