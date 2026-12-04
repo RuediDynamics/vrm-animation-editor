@@ -10,7 +10,9 @@ Mockup (klickbar, Browser): https://claude.ai/artifact/QLNh7er3e3qfGpK2aP3an7
 | Datum | Entscheidung |
 |---|---|
 | 04.12.2026 | Frontend mit **Svelte** |
+| 04.12.2026 | **SvelteKit** im SPA-Modus (`adapter-static`, `ssr = false`), kein reines Svelte |
 | 04.12.2026 | Backend in **Rust** mit **Axum**, falls wir eins brauchen |
+| 04.12.2026 | Ob wir ein Backend brauchen, entscheiden wir erst beim Programmieren |
 
 ## 1. Vorgehen in Kürze
 
@@ -68,11 +70,11 @@ Avatare erstellen oder verändern (Mesh, Texturen, Bone-Struktur).
 | 3D | Three.js + `@pixiv/three-vrm` + `@pixiv/three-vrm-animation` | De-facto-Standard für VRM im Web; normalisierte Humanoid-Knochen machen Posen modellunabhängig |
 | UI | **Svelte** (entschieden 04.12.) | Panels, Timeline und Zustand sauber trennbar |
 | Zustand | ein zentraler Store (Svelte-Stores/Runes oder eigener) | Grundlage für Undo/Redo und Speichern |
-| Routing | SvelteKit im SPA-Modus oder Svelte + Router (noch offen) | eigene URLs für Start und Editor |
+| Routing | **SvelteKit** im SPA-Modus: `adapter-static` mit Fallback-Seite, `ssr = false` (entschieden 04.12.) | eigene URLs für Start und Editor über dateibasiertes Routing; offizieller Weg des Svelte-Teams, für reines Svelte gibt es nur Router von Drittanbietern; der Build besteht aus statischen Dateien, die Axum ausliefern kann oder die ohne Backend auf jedem statischen Hosting laufen |
 | Backend | **Rust + Axum**, falls ein Backend gebraucht wird (entschieden 04.12.) | Datenmodell gibt es dann in Rust und TypeScript, z. B. TS-Typen aus den Rust-Structs generieren (`ts-rs`) |
 | Datenbank / Dateien | SQLite (Projekte als JSON-Spalte) + Ordner für hochgeladene `.vrm` | ohne eigenen DB-Server, reicht für den Umfang |
 | Client-Speicher | IndexedDB | Autosave, Zwischenstand ohne Netz |
-| Deployment | Docker-Image (Frontend-Build + API) auf einem Server, z. B. Hochschulserver, Render oder Railway | Präsentation per Link |
+| Deployment | mit Backend: Docker-Image (Frontend-Build + API) auf einem Server, z. B. Hochschulserver, Render oder Railway; ohne Backend: statisches Hosting, z. B. GitHub Pages | Präsentation per Link |
 | Qualität | ESLint, Prettier, Vitest für Interpolation/Dateiformat, ein paar API-Tests | |
 
 ### REST-API (Skizze)
@@ -139,7 +141,7 @@ Alle: Code-Reviews per Pull Request, Doku-Abschnitte zum eigenen Teil, Poster ge
 | Zeitraum | Ziel | Ergebnis |
 |---|---|---|
 | 04.–11.12. | Konzept | Anforderungen, Stack, Mockup, **Kurzdoku abgeben (Fr. 11.12., 23:59)** |
-| 12.–20.12. | Iteration 1: Grundgerüst | Repo-Struktur `client/` + `server/`, Vite-Frontend, API-Grundgerüst, erstes Deployment, VRM laden und in 3D anzeigen, Knochenliste |
+| 12.–20.12. | Iteration 1: Grundgerüst | Repo-Struktur `client/` + `server/`, SvelteKit-Frontend, API-Grundgerüst (falls Backend), erstes Deployment, VRM laden und in 3D anzeigen, Knochenliste |
 | 21.12.–03.01. | Iteration 2: Posen | Knochen wählen, Gizmo + Slider, Pose zurücksetzen/speichern (Feiertage einplanen) |
 | 04.–10.01. | Iteration 3: Animation | Timeline, Keyframes setzen/verschieben/löschen, Playback mit Loop |
 | 11.–15.01. | Iteration 4: Daten | Projekte und Avatare über die API speichern/laden, Projektliste, Autosave, Datei-Download, Export (.vrma bzw. GLB) |

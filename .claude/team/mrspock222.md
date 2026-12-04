@@ -2,20 +2,25 @@
 
 Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
-## 2026-12-04 – Tech-Stack: Svelte und Rust
+## 2026-12-04 – Tech-Stack: SvelteKit, Rust und Axum
 
 - **Im Team entschieden:** Das Frontend wird mit **Svelte** gebaut. Ein Backend, falls wir eins brauchen, wird in **Rust** mit dem Framework **Axum** geschrieben.
-- In `docs/PLAN.md` eingetragen: neuer Abschnitt „Entschieden“ oben, Tech-Stack-Tabelle angepasst (UI, Zustand, Routing, Backend). Der bisherige Vorschlag Node.js + Express/Fastify ist damit ersetzt.
-- Folge für das Datenmodell: Es gibt es dann in Rust und in TypeScript. Im Plan steht als Vorschlag, die TS-Typen aus den Rust-Structs zu generieren (`ts-rs`).
+- **Backend ja oder nein:** Das entscheidet das Team erst beim Programmieren.
+- **SvelteKit statt reinem Svelte:** Niklas hat Claude die Wahl überlassen. Claude hat **SvelteKit im SPA-Modus** gewählt (`adapter-static` mit Fallback-Seite, `ssr = false`). Gründe:
+  - SvelteKit ist der offizielle Weg des Svelte-Teams und bringt das Routing mit, das wir für `/` und `/projects/:id` brauchen. Für reines Svelte gibt es nur Router von Drittanbietern.
+  - Der Build besteht aus statischen Dateien. Gibt es ein Backend, liefert Axum sie aus. Gibt es keins, laufen sie auf jedem statischen Hosting (z. B. GitHub Pages). Die offene Backend-Frage blockiert das Frontend also nicht.
+  - Ohne SSR läuft alles im Browser. Das passt zu Three.js, das WebGL und damit den Browser braucht.
+- In `docs/PLAN.md` eingetragen: neuer Abschnitt „Entschieden“ oben, Tech-Stack-Tabelle angepasst (UI, Zustand, Routing, Backend, Deployment), Iteration 1 im Zeitplan angepasst. Der bisherige Vorschlag Node.js + Express/Fastify ist damit ersetzt.
+- Folge für das Datenmodell: Gibt es ein Backend, existiert es in Rust und in TypeScript. Im Plan steht als Vorschlag, die TS-Typen aus den Rust-Structs zu generieren (`ts-rs`).
 
 **Offen:**
-- Brauchen wir überhaupt ein Backend? Vorgabe des Moduls klären.
-- SvelteKit im SPA-Modus oder reines Svelte mit Router?
+- Backend ja oder nein (wird beim Programmieren entschieden).
 - Weiter offen aus `docs/PLAN.md`: Rollenverteilung, Benutzerkonten, ob `.vrma`-Export Pflicht wird.
 
 ### Hinweise für Claude
 
-- Frontend-Code in Svelte schreiben, nicht in React. Backend-Code in Rust mit Axum, nicht in Node.js.
+- Frontend-Code mit SvelteKit im SPA-Modus schreiben (`adapter-static`, `ssr = false`), nicht in React. Keine Server-Funktionen von SvelteKit nutzen (`+page.server.ts`, `+server.ts`, Form Actions), denn ein Backend wäre Rust mit Axum.
+- Backend-Code nur in Rust mit Axum, nicht in Node.js. Ein Backend erst anlegen, wenn das Team sich dafür entschieden hat.
 
 ## 2026-12-04 – Team-Dateien und CLAUDE.md
 
