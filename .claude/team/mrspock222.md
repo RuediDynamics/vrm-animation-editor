@@ -1,23 +1,31 @@
-# VRM-Animationseditor – Repo-Setup & Branch-Regeln
+# Team-Notizen: Niklas (@MrSpock222)
 
-Stand: 04.12.2026 · eingerichtet von @MrSpock222 mit Claude Code
+Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
+
+## 2026-12-04 – Team-Dateien und CLAUDE.md
+
+- `CLAUDE.md` im Repo-Root angelegt. Claude lädt sie in jeder Session automatisch.
+- Konvention festgelegt: Jedes Teammitglied hat eine eigene Datei unter `.claude/team/<github-login>.md`. Claude liest in jeder Session alle Team-Dateien und aktualisiert nur die Datei der Person, die gerade arbeitet. Die Details stehen in `CLAUDE.md`.
+- Leere Dateien für @niklas7986 und @Notschge angelegt.
+
+## 2026-12-04 – Repo-Setup & Branch-Regeln
 
 Repo: [RuediDynamics/vrm-animation-editor](https://github.com/RuediDynamics/vrm-animation-editor)
 
-## Kurzfassung
+### Kurzfassung
 
 - **`dev` ist der Standard-Branch.** Klone, neue Branches und PRs starten automatisch von `dev`.
 - **`main` ist geschützt.** Änderungen kommen nur per Pull Request rein, und eine andere Person aus dem Team muss zustimmen.
 - **Das Repo ist öffentlich.** Grund steht weiter unten.
 
-## Branches
+### Branches
 
 | Branch | Rolle | Schutz |
 |---|---|---|
 | `dev` | Standard-Branch, hier wird entwickelt | keiner, direkte Pushes sind erlaubt |
 | `main` | stabiler Stand | geschützt (siehe unten) |
 
-## Regeln für `main`
+### Regeln für `main`
 
 | Einstellung | Wert |
 |---|---|
@@ -31,18 +39,18 @@ Repo: [RuediDynamics/vrm-animation-editor](https://github.com/RuediDynamics/vrm-
 | Status-Checks / CI | noch keine (es gibt noch kein CI) |
 | Code Owners | nicht aktiv |
 
-### „Menschliches Review“
+#### „Menschliches Review“
 
 - GitHub Actions darf in diesem Repo **keine PRs freigeben** (`can_approve_pull_request_reviews: false`). Das Standard-Token für Workflows hat nur Leserechte.
 - Ein gültiges Approval kann also nur von einer Person mit Schreibrechten kommen.
 
-### So kommt etwas nach `main`
+#### So kommt etwas nach `main`
 
 1. PR von `dev` (oder einem anderen Branch) nach `main` öffnen.
 2. Ein anderes Teammitglied reviewt und klickt auf **Approve**.
 3. Danach lässt sich der PR mergen. Kommen vorher noch Commits dazu, muss jemand erneut zustimmen.
 
-## Team & Rechte
+### Team & Rechte
 
 | Person | GitHub | Rolle im Repo |
 |---|---|---|
@@ -50,7 +58,7 @@ Repo: [RuediDynamics/vrm-animation-editor](https://github.com/RuediDynamics/vrm-
 | Niklas | @niklas7986 | Write |
 | Noah | @Notschge | Admin |
 
-## Warum das Repo öffentlich ist
+### Warum das Repo öffentlich ist
 
 Die Organisation `RuediDynamics` ist im **GitHub-Free-Plan**. Bei privaten Repos gibt es dort weder Branch Protection noch Rulesets, die API antwortet mit 403. Zur Wahl standen:
 
@@ -64,7 +72,7 @@ Vorher wurde die komplette Git-Historie geprüft. Sie enthielt nur die `README.m
 - **Keine Secrets committen** (API-Keys, `.env`, Passwörter). Auch wenn sie später gelöscht werden, bleiben sie in der Historie öffentlich.
 - **Wird das Repo wieder privat gestellt, fällt der Schutz von `main` weg**, solange die Org nicht auf Team upgegradet ist.
 
-## Notfall: direkt an `main` ran
+### Notfall: direkt an `main` ran
 
 Ein Admin kann den Schutz kurz abschalten: GitHub → Settings → Branches → Regel für `main` bearbeiten oder löschen. **Danach wieder einschalten.** Mit der GitHub CLI geht das so:
 
@@ -88,7 +96,7 @@ gh api -X PUT repos/RuediDynamics/vrm-animation-editor/branches/main/protection 
 EOF
 ```
 
-## Hinweise für Claude
+### Hinweise für Claude
 
 Gilt für alle Claude-Sessions in diesem Projekt:
 
