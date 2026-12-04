@@ -1,9 +1,16 @@
 # Projektplan – VRM-Animationseditor
 
-Entwurf als Grundlage für die Kurzdoku (Abgabe Teil 1, 11.12.2026). Alles hier ist ein Vorschlag und im Team abzustimmen.
+Entwurf als Grundlage für die Kurzdoku (Abgabe Teil 1, 11.12.2026). Alles hier ist ein Vorschlag und im Team abzustimmen, außer den Punkten unter „Entschieden“.
 
 Mockup in Figma: https://www.figma.com/design/vragPYcAvTRJdsfhoQgdNO
 Mockup (klickbar, Browser): https://claude.ai/artifact/QLNh7er3e3qfGpK2aP3an7
+
+## Entschieden
+
+| Datum | Entscheidung |
+|---|---|
+| 04.12.2026 | Frontend mit **Svelte** |
+| 04.12.2026 | Backend in **Rust**, falls wir eins brauchen |
 
 ## 1. Vorgehen in Kürze
 
@@ -59,10 +66,10 @@ Avatare erstellen oder verändern (Mesh, Texturen, Bone-Struktur).
 |---|---|---|
 | Build | Vite + TypeScript | schneller Dev-Server, Typen helfen bei Three.js |
 | 3D | Three.js + `@pixiv/three-vrm` + `@pixiv/three-vrm-animation` | De-facto-Standard für VRM im Web; normalisierte Humanoid-Knochen machen Posen modellunabhängig |
-| UI | React (oder Svelte) | Panels, Timeline und Zustand sauber trennbar |
-| Zustand | ein zentraler Store (z. B. Zustand/Redux oder eigener) | Grundlage für Undo/Redo und Speichern |
-| Routing | React Router (bzw. SvelteKit-Routing) | eigene URLs für Start und Editor |
-| Backend | Node.js + Express oder Fastify, TypeScript | gleiche Sprache wie das Frontend, Datenmodell teilbar |
+| UI | **Svelte** (entschieden 04.12.) | Panels, Timeline und Zustand sauber trennbar |
+| Zustand | ein zentraler Store (Svelte-Stores/Runes oder eigener) | Grundlage für Undo/Redo und Speichern |
+| Routing | SvelteKit im SPA-Modus oder Svelte + Router (noch offen) | eigene URLs für Start und Editor |
+| Backend | **Rust**, falls ein Backend gebraucht wird (entschieden 04.12.); Framework noch offen, z. B. Axum oder Actix Web | Datenmodell gibt es dann in Rust und TypeScript, z. B. TS-Typen aus den Rust-Structs generieren (`ts-rs`) |
 | Datenbank / Dateien | SQLite (Projekte als JSON-Spalte) + Ordner für hochgeladene `.vrm` | ohne eigenen DB-Server, reicht für den Umfang |
 | Client-Speicher | IndexedDB | Autosave, Zwischenstand ohne Netz |
 | Deployment | Docker-Image (Frontend-Build + API) auf einem Server, z. B. Hochschulserver, Render oder Railway | Präsentation per Link |
