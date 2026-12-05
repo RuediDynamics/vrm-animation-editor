@@ -2,7 +2,8 @@
 
 Entwurf als Grundlage für die Kurzdoku (Abgabe Teil 1, 11.12.2026). Alles hier ist ein Vorschlag und im Team abzustimmen, außer den Punkten unter „Entschieden“.
 
-Mockup in Figma: https://www.figma.com/design/vragPYcAvTRJdsfhoQgdNO
+Mockup in Figma (Team RuediDynamics, für alle im Team sichtbar): https://www.figma.com/design/a7t2Oq0KUqKs4wHZmGV0rY
+Älterer Entwurf (Noahs Drafts, privat): https://www.figma.com/design/vragPYcAvTRJdsfhoQgdNO
 Mockup (klickbar, Browser): https://claude.ai/artifact/QLNh7er3e3qfGpK2aP3an7
 Mockup v2 in Figma (Vorschlag mit eigener, heller Gestaltung, gleiche Aufteilung): https://www.figma.com/design/xBIyqjnwHZILcPjm1BSBjI
 

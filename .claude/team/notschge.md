@@ -25,6 +25,21 @@ Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neue
 - Auch das Mock-Up bleibt ohne Technik: keine Hinweise auf Server, Schnittstellen, Bibliotheken oder interne Bezeichner in den Screens.
 - In Commits von Noah (@Notschge) keine `Co-Authored-By`-Zeile für Claude anhängen.
 
+## 2026-12-05 – UI-Mockup im Figma-Team RuediDynamics
+
+- Neue Figma-Datei **„VRM-Animationseditor – UI-Mockup“** im Team **RuediDynamics** angelegt (nicht mehr in Noahs Drafts), damit alle im Team sie sehen. Link steht oben in `docs/PLAN.md`.
+- Inhalt auf der Seite „Mockup“, alles im dunklen Editor-Look, 1440 × 900:
+  - **01 Start / Import:** Dropzone für `.vrm`, Beispiel-Avatare, Liste „Zuletzt bearbeitet“ mit Projekt-Karten.
+  - **02 Editor:** Layout wie in `docs/PLAN.md` Abschnitt 5: oben Werkzeugleiste, links Skelett-Baum und Pose-Bibliothek, Mitte 3D-Ansicht mit Rotations-Gizmo am gewählten Knochen, rechts Parameter (Rotation X/Y/Z, Position nur Hüfte, Optionen, Keyframe), unten Timeline mit Spuren pro Knochen, Keyframe-Rauten und Abspielkopf.
+  - **03 Export-Dialog:** Format (VRMA empfohlen, GLB, `.vanim`, Video als Kann-Feature), Bereich, Dateiname, Optionen.
+  - **Komponenten** (unter den Screens): Icons, Button, Baum-Eintrag, Rotations-Slider, Checkbox, Keyframe-Raute, Projekt-Karte. Farben liegen als Variablen in der Sammlung „VRM Editor / Farben“.
+- Der Avatar in der 3D-Ansicht ist nur eine Platzhalter-Figur, kein echter VRM-Render.
+
+**Offen:**
+- Im Figma-Team RuediDynamics hat Noah nur einen **View-Seat**, ist aber Admin. Das Anlegen und Bearbeiten hat trotzdem funktioniert. Ob die anderen bearbeiten können, hängt von ihren Seats ab.
+- Die Slider-Griffe stehen bei X/Y/Z an derselben Stelle, weil sich Positionen in Komponenten-Instanzen nicht überschreiben lassen.
+- Der ältere Entwurf in Noahs Drafts bleibt bestehen. Ob er gelöscht wird, entscheidet Noah.
+
 ## 2026-12-04 – Projektplan und Mockup (Entwurf für Abgabe Teil 1)
 
 - **Projektplan** als `docs/PLAN.md` angelegt: Vorgehen, Muss-/Soll-Anforderungen, Tech-Stack-Vorschlag, Datenmodell-Skizze, REST-API-Skizze, Oberfläche, Arbeitsteilung, Zeitplan bis 20.01.2027, Gliederung der Kurzdoku, Risiken. Alles darin ist ein **Vorschlag**, nichts davon ist im Team beschlossen.
