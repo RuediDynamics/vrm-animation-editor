@@ -2,6 +2,22 @@
 
 Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-11 – Kurzdoku für Abgabe Teil 1 (Word)
+
+- **Kurzdoku** als `docs/Kurzdoku_Teil1.docx` erstellt: 4 Seiten A4, Abschnitt 1 „Projektidee“ (Thema, Idee, Zielgruppe, Funktionen, Abgrenzung, typischer Ablauf) und Abschnitt 2 „Das Mock-Up“ (Bausteine und Farben, dann je Screen ein Screenshot mit Beschreibung: Start / Import, Editor, Export-Dialog).
+- **Ohne Technik.** Die Aufgabenstellung verlangt für Mock-Up und Kurzdoku ausdrücklich „KEINE TECHNIK“ und höchstens 3–4 Seiten. Tech-Stack, Architektur, Datenmodell, Zeitplan und Risiken stehen deshalb nicht in der Kurzdoku. Das weicht bewusst von der Gliederung in `docs/PLAN.md`, Abschnitt 8, ab, die noch Architektur und Tech-Stack vorsah.
+- **Screenshots** stammen aus der Figma-Datei „VRM-Animationseditor – UI-Mockup“ (https://www.figma.com/design/a7t2Oq0KUqKs4wHZmGV0rY), Stand 11.12.2026. Das ist eine andere Datei als die in `docs/PLAN.md` verlinkte; sie enthält zusätzlich einen Frame „Komponenten“ (Icons, Button, Baum-Eintrag, Rotations-Slider, Checkbox, Keyframe-Raute, Projekt-Karte).
+- Die Word-Datei wurde per Skript erzeugt (python-docx), das Skript liegt nicht im Repo. Änderungen direkt in Word vornehmen.
+
+**Offen:**
+- In der Kurzdoku stehen nur die Vornamen des Teams. Nachnamen und ggf. Matrikelnummern fehlen. Nur in der Abgabe-Kopie ergänzen, nicht ins öffentliche Repo committen.
+- Im Mock-Up selbst stehen noch technische Hinweise, die zur Vorgabe „keine Technik“ nicht passen: die Fußnote „Projekte liegen auf dem Server (REST-API) …“ auf der Startseite, „three-vrm“ im Export-Dialog, die Quaternion-Zeile und `rightUpperArm` in der Parameter-Leiste. Werden sie in Figma entfernt, müssen die Screenshots in der Kurzdoku getauscht werden.
+- Abgabe in ILIAS (Fr., 11.12.2026, 23:59) macht das Team selbst.
+
+### Hinweise für Claude
+
+- Die Kurzdoku für Teil 1 bleibt ohne Technik (keine Frameworks, keine Architektur, kein Datenmodell) und bei höchstens 4 Seiten.
+
 ## 2026-12-04 – Projektplan und Mockup (Entwurf für Abgabe Teil 1)
 
 - **Projektplan** als `docs/PLAN.md` angelegt: Vorgehen, Muss-/Soll-Anforderungen, Tech-Stack-Vorschlag, Datenmodell-Skizze, REST-API-Skizze, Oberfläche, Arbeitsteilung, Zeitplan bis 20.01.2027, Gliederung der Kurzdoku, Risiken. Alles darin ist ein **Vorschlag**, nichts davon ist im Team beschlossen.
