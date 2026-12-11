@@ -2,6 +2,33 @@
 
 Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-11 – Claude raus aus den Contributors, keine privaten Mails in Commits
+
+**Warum:** Auf GitHub stand „claude“ in der Contributors-Liste des Repos. Grund waren `Co-Authored-By: Claude …`-Zeilen in 7 Commits auf `dev` und der Merge-Commit „Merge main into dev“, dessen Autor Claude war. Niklas will Claude dort nicht haben. Außerdem standen in den Commits seit dem 04.12. die privaten E-Mail-Adressen von Niklas und Noah. Das widerspricht der Regel, dass im öffentlichen Repo keine privaten Daten stehen.
+
+**Was gemacht wurde:**
+- Historie von `dev` ab „Merge main into dev“ umgeschrieben (9 Commits) und per Force-Push hochgeladen:
+  - `Co-Authored-By`-Zeilen für Claude und `Claude-Session`-Zeilen aus allen Commit-Nachrichten entfernt.
+  - Autor des Merge-Commits von Claude auf @MrSpock222 geändert.
+  - E-Mail-Adressen durch die GitHub-noreply-Adressen von @MrSpock222 und @Notschge ersetzt. GitHub ordnet die Commits weiter den richtigen Konten zu.
+  - Inhalt, Datum und Reihenfolge der Commits sind unverändert. `main` ist nicht betroffen.
+- **Projekt-Einstellung** `.claude/settings.json` angelegt: `attribution` mit leerem `commit` und `pr` und `sessionUrl: false`. Claude Code hängt damit bei allen im Team keine Co-Author-Zeile, keinen PR-Hinweis und keinen Session-Link mehr an.
+- In Niklas' lokalem Clone die Git-E-Mail für dieses Repo auf die noreply-Adresse gestellt (`git config user.email`, nur `.git/config`).
+
+**Wer `dev` vor dem 11.12. gezogen hat:** Den lokalen Stand mit `git pull --rebase` angleichen, **nicht** mit einem normalen `git pull`. Ein normaler Pull würde die alten Commits wieder hineinmergen, und mit dem nächsten Push wären Claude und die privaten Adressen zurück.
+
+**Offen:**
+- Noah und @niklas7986 müssen ihren lokalen Stand wie oben angleichen.
+- Die GitHub-Contributors-Liste aktualisiert sich verzögert.
+- Damit neue Commits keine privaten Adressen enthalten, sollte jeder in GitHub unter Settings → Emails „Keep my email addresses private“ und „Block command line pushes that expose my email“ einschalten und `git config user.email` auf die eigene noreply-Adresse setzen.
+- Die alten Commits sind auf GitHub über ihre Hashes noch eine Weile direkt abrufbar, bis GitHub sie aufräumt.
+
+### Hinweise für Claude
+
+- **Claude ist kein Co-Autor.** Keine `Co-Authored-By`-Zeile für Claude, keine `Claude-Session`-Zeile, kein „Generated with Claude Code“ in PRs. Das gilt für alle Commits und PRs in diesem Repo, egal wer arbeitet. Commits laufen immer unter dem Namen der Person, nie unter „Claude“.
+- Vor dem Committen prüfen, dass `git config user.email` eine GitHub-noreply-Adresse ist, keine private. Sonst nachfragen.
+- Wenn `dev` per Force-Push umgeschrieben wurde: lokal mit `git pull --rebase` angleichen, nie mit normalem `git pull`.
+
 ## 2026-12-04 – Tech-Stack: SvelteKit, Rust und Axum
 
 - **Im Team entschieden:** Das Frontend wird mit **Svelte** gebaut. Ein Backend, falls wir eins brauchen, wird in **Rust** mit dem Framework **Axum** geschrieben.
