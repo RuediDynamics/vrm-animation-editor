@@ -2,6 +2,36 @@
 
 Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-11 – Mockup v2 in Figma (Vorschlag)
+
+**Warum:** Niklas wollte ein schöneres Mockup, das nicht nach KI-Vorlage aussieht. Das alte Mockup bleibt unverändert, v2 ist ein zusätzlicher Vorschlag.
+
+**Wo:** Figma-Datei „VRM-Animationseditor – Mockup v2“ im Figma-Team RuediDynamics: https://www.figma.com/design/xBIyqjnwHZILcPjm1BSBjI (auch in `docs/PLAN.md` verlinkt). Seite „Mockup v2“ mit den Frames „Start“, „Editor“, „Export-Dialog“ und darunter „Bausteine“.
+
+**Was drin ist:**
+- Gleiche Aufteilung wie das alte Mockup (links Skelett und Posen, Mitte 3D-Ansicht, rechts Parameter, unten Timeline), damit Noahs Layout-Entscheidung gilt.
+- Eigene Gestaltung statt dunklem Standard-Look:
+  - helle Oberfläche
+  - 3D-Ansicht als helles Fotostudio
+  - Schrift M PLUS 1
+  - Farben wie Arbeitsmaterial beim Zeichentrick: Graphit, Blaustift für Skelett und Auswahl, Rotstift für den Abspielkopf
+- Das auffälligste Element ist die Timeline im Stil eines Timing-Sheets aus der Trickfilmproduktion:
+  - nummerierte Keyframes
+  - Striche für die Zwischenbilder, deren Abstände den Übergang zeigen: dicht an den Keyframes = weich, gleichmäßig = linear
+- Drehung pro Achse mit kleinen Drehrädern statt Schiebereglern.
+- Start-Screen als „Bühne“ zum Hineinziehen des Avatars, zuletzt bearbeitete Projekte als Liste mit kleiner Keyframe-Spur.
+- Ohne technische Hinweise (keine Server, Schnittstellen, Bibliotheken), wie in Noahs Hinweisen verlangt.
+- Farben als Figma-Variablen (Sammlung „Farben“), Textstile und Bausteine (Icons, Buttons, Checkbox, Radio, Keyframe-Marken, Logo) als Komponenten.
+- Das Avatar-Bild in der 3D-Ansicht ist mit Figma-KI erzeugt (kein echtes VRM-Modell). Dafür wurden Figma-KI-Credits verbraucht.
+
+**Offen:**
+- Im Team entscheiden, ob v2 oder das alte Mockup weiterverfolgt wird. Die Kurzdoku (`docs/Kurzdoku_Teil1.docx`) zeigt die Screenshots des alten Mockups.
+- v2 ist nicht klickbar (kein Prototyp).
+
+### Hinweise für Claude
+
+- Halbtransparente Farben in dieser Figma-Datei über die Ebenen-Deckkraft lösen, nicht über die Deckkraft einer an eine Variable gebundenen Farbe. Die geht beim Binden verloren.
+
 ## 2026-12-11 – Claude raus aus den Contributors, keine privaten Mails in Commits
 
 **Warum:** Auf GitHub stand „claude“ in der Contributors-Liste des Repos. Grund waren `Co-Authored-By: Claude …`-Zeilen in 7 Commits auf `dev` und der Merge-Commit „Merge main into dev“, dessen Autor Claude war. Niklas will Claude dort nicht haben. Außerdem standen in den Commits seit dem 04.12. die privaten E-Mail-Adressen von Niklas und Noah. Das widerspricht der Regel, dass im öffentlichen Repo keine privaten Daten stehen.
