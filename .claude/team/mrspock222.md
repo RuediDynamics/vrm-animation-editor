@@ -13,13 +13,13 @@ Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Ne
   - E-Mail-Adressen durch die GitHub-noreply-Adressen von @MrSpock222 und @Notschge ersetzt. GitHub ordnet die Commits weiter den richtigen Konten zu.
   - Inhalt, Datum und Reihenfolge der Commits sind unverändert. `main` ist nicht betroffen.
 - **Projekt-Einstellung** `.claude/settings.json` angelegt: `attribution` mit leerem `commit` und `pr` und `sessionUrl: false`. Claude Code hängt damit bei allen im Team keine Co-Author-Zeile, keinen PR-Hinweis und keinen Session-Link mehr an.
-- In Niklas' lokalem Clone die Git-E-Mail für dieses Repo auf die noreply-Adresse gestellt (`git config user.email`, nur `.git/config`).
+- Auf Niklas' Mac die Git-E-Mail auf die noreply-Adresse gestellt, für dieses Repo und global (`git config user.email` und `git config --global user.email`).
 
 **Wer `dev` vor dem 11.12. gezogen hat:** Den lokalen Stand mit `git pull --rebase` angleichen, **nicht** mit einem normalen `git pull`. Ein normaler Pull würde die alten Commits wieder hineinmergen, und mit dem nächsten Push wären Claude und die privaten Adressen zurück.
 
 **Offen:**
 - Noah und @niklas7986 müssen ihren lokalen Stand wie oben angleichen.
-- Die GitHub-Contributors-Liste aktualisiert sich verzögert.
+- Die Contributors-Liste in der Seitenleiste des Repos zeigt Claude nach dem Push noch an (Stand 11.12.). Die REST-API (`/contributors`) und der Insights-Graph zeigen schon nur MrSpock222, Notschge und niklas7986. Auf `dev` gibt es keinen Commit mehr mit Claude als Autor oder Co-Autor. Die Seitenleiste zählt Co-Autoren mit und nutzt offenbar noch alte, zwischengespeicherte Daten von GitHub. Wenn Claude nach ein bis zwei Tagen immer noch dort steht, beim GitHub-Support darum bitten, die Contributors-Daten des Repos neu berechnen zu lassen.
 - Damit neue Commits keine privaten Adressen enthalten, sollte jeder in GitHub unter Settings → Emails „Keep my email addresses private“ und „Block command line pushes that expose my email“ einschalten und `git config user.email` auf die eigene noreply-Adresse setzen.
 - Die alten Commits sind auf GitHub über ihre Hashes noch eine Weile direkt abrufbar, bis GitHub sie aufräumt.
 
