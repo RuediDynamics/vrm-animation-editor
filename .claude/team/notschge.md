@@ -2,6 +2,21 @@
 
 Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-11 – Kurzdoku: letzte Fassung und PDF
+
+- **Von Noah in Word noch einmal überarbeitet** (`docs/Kurzdoku_Teil1.docx`):
+  - Die beiden Zeilen unter dem Titel sind gestrichen („Kurzdoku zum Mock-Up · Abgabe Teil 1“ und die Zeile mit Modul, Semester, Aufgabe, Team und Datum).
+  - Semester und Team (nur Vornamen) stehen jetzt in einer Kopfzeile. Die Fußzeile zeigt nur noch die Seitenzahl.
+  - „Typischer Ablauf:“ heißt jetzt „Ablauf:“.
+  - Die drei Screenshots sind unverändert.
+- **PDF-Fassung** als `docs/Kurzdoku.pdf` ergänzt (3 Seiten A4, gleicher Stand wie die Word-Datei).
+- **Vor dem Push geprüft:** In Word-Datei und PDF stehen keine Nachnamen, Matrikelnummern oder E-Mail-Adressen, und in den Metadaten steht kein Autor. Die Word-Option „Persönliche Informationen beim Speichern entfernen“ ist weiter eingeschaltet.
+- Der Commit wurde wieder per Einzelbefehl mit der GitHub-noreply-Adresse erstellt, ohne `Co-Authored-By`-Zeile.
+
+**Offen:**
+- `git config --global user.email` steht auf dem Linux-Rechner weiter auf einer privaten Adresse (siehe Eintrag darunter).
+- Nachnamen und ggf. Matrikelnummern weiterhin nur in der Abgabe-Kopie ergänzen, nicht im Repo.
+
 ## 2026-12-11 – Zweiter Rechner: lokalen `dev` an die umgeschriebene Historie angeglichen
 
 - **Ausgangslage:** Auf Noahs Linux-Rechner stand `dev` noch auf der alten Historie (Klon vom 05.12.), dazu ein nie gepushter Commit vom 05.12. („Add team Figma mockup link and notes“). Ein normales `git pull` hat einen Merge mit der umgeschriebenen Historie begonnen: Konflikte in `docs/PLAN.md`, `.claude/team/notschge.md` und `.claude/team/mrspock222.md`.
