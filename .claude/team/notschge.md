@@ -4,16 +4,20 @@ Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neue
 
 ## 2026-12-11 – Kurzdoku für Abgabe Teil 1 (Word)
 
-- **Kurzdoku** als `docs/Kurzdoku_Teil1.docx` erstellt: 4 Seiten A4, Abschnitt 1 „Projektidee“ (Thema, Idee, Zielgruppe, Funktionen, Abgrenzung, typischer Ablauf) und Abschnitt 2 „Das Mock-Up“ (Bausteine und Farben, dann je Screen ein Screenshot mit Beschreibung: Start / Import, Editor, Export-Dialog).
+- **Kurzdoku** als `docs/Kurzdoku_Teil1.docx` erstellt: zunächst 4 Seiten A4, Abschnitt 1 „Projektidee“ (Thema, Idee, Zielgruppe, Funktionen, Abgrenzung, typischer Ablauf) und Abschnitt 2 „Das Mock-Up“ (Bausteine und Farben, dann je Screen ein Screenshot mit Beschreibung: Start / Import, Editor, Export-Dialog).
 - **Ohne Technik.** Die Aufgabenstellung verlangt für Mock-Up und Kurzdoku ausdrücklich „KEINE TECHNIK“ und höchstens 3–4 Seiten. Tech-Stack, Architektur, Datenmodell, Zeitplan und Risiken stehen deshalb nicht in der Kurzdoku. Das weicht bewusst von der Gliederung in `docs/PLAN.md`, Abschnitt 8, ab, die noch Architektur und Tech-Stack vorsah.
 - **Screenshots** stammen aus der Figma-Datei „VRM-Animationseditor – UI-Mockup“ (https://www.figma.com/design/a7t2Oq0KUqKs4wHZmGV0rY), Stand 11.12.2026. Das ist eine andere Datei als die in `docs/PLAN.md` verlinkte; sie enthält zusätzlich einen Frame „Komponenten“ (Icons, Button, Baum-Eintrag, Rotations-Slider, Checkbox, Keyframe-Raute, Projekt-Karte).
 - **Technische Hinweise aus dem Mock-Up entfernt** (in Figma, auf Wunsch von Noah): die Fußnote „Projekte liegen auf dem Server (REST-API) …“ auf der Startseite, die Quaternion-Zeile und der technische Knochenname `rightUpperArm` in der Parameter-Leiste (Editor und Export-Screen). Im Export-Dialog heißt es statt „Läuft mit three-vrm und VRM-fähigen Apps“ jetzt „Läuft in VRM-fähigen Apps“; der Dialog wurde danach wieder vertikal zentriert. Der Stand davor ist in der Figma-Versionshistorie als „Vor dem Entfernen der technischen Hinweise“ gesichert. Die Screenshots in der Kurzdoku zeigen den bereinigten Stand.
 - Die Word-Datei wurde per Skript erzeugt (python-docx), das Skript liegt nicht im Repo. Änderungen direkt in Word vornehmen.
-- **Commits ohne Claude als Co-Autor.** Noah will keine `Co-Authored-By`-Zeile für Claude. Der erste Kurzdoku-Commit (`ead6895`) wurde deshalb auf `dev` durch `ff2bd75` ersetzt (Force-Push mit `--force-with-lease`, nur die Commit-Nachricht geändert). Wer `ead6895` schon gezogen hatte, gleicht den lokalen Stand mit `git pull --rebase` an.
+- **Commits ohne Claude als Co-Autor.** Noah will keine `Co-Authored-By`-Zeile für Claude. Die Zeile wurde aus dem ersten Kurzdoku-Commit entfernt. Kurz danach hat @MrSpock222 die gesamte Historie von `dev` umgeschrieben (siehe `mrspock222.md`, 11.12.); die Kurzdoku-Commits heißen seitdem `7252b06` und `43ffe86`.
+- **Von Noah in Word überarbeitet.** Noah hat den Text gekürzt; die Kurzdoku hat jetzt 3 Seiten. Gestrichen sind unter anderem der Absatz „Bausteine und Farben“, die Beschreibung zu Screen 1, „Zusammenspiel der Bereiche“ und die Einzelheiten zum Export-Dialog. Die Tabelle der Editor-Bereiche ist geblieben.
+- **Keine Personennamen in den Datei-Metadaten.** Word hatte beim Speichern den Namen des Word-Kontos als „Zuletzt geändert von“ eingetragen. Der Eintrag ist durch „Team VRM-Animationseditor“ ersetzt, und im Dokument ist die Word-Option „Persönliche Informationen beim Speichern entfernen“ eingeschaltet, damit der Name bei späteren Speichervorgängen nicht zurückkommt.
+- **Git auf Noahs Rechner:** lokalen `dev` auf die umgeschriebene Historie gesetzt (`git reset --keep origin/dev`, Inhalt identisch). `git config --global user.email` steht jetzt auf Noahs GitHub-noreply-Adresse.
 
 **Offen:**
 - In der Kurzdoku stehen nur die Vornamen des Teams. Nachnamen und ggf. Matrikelnummern fehlen. Nur in der Abgabe-Kopie ergänzen, nicht ins öffentliche Repo committen.
 - Abgabe in ILIAS (Fr., 11.12.2026, 23:59) macht das Team selbst.
+- Word-Sperrdateien (`docs/~$*.docx`, `docs/~WRL*.tmp`) nicht committen. Eine `.gitignore` gibt es noch nicht.
 
 ### Hinweise für Claude
 
