@@ -2,11 +2,25 @@
 
 Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-11 – Zweiter Rechner: lokalen `dev` an die umgeschriebene Historie angeglichen
+
+- **Ausgangslage:** Auf Noahs Linux-Rechner stand `dev` noch auf der alten Historie (Klon vom 05.12.), dazu ein nie gepushter Commit vom 05.12. („Add team Figma mockup link and notes“). Ein normales `git pull` hat einen Merge mit der umgeschriebenen Historie begonnen: Konflikte in `docs/PLAN.md`, `.claude/team/notschge.md` und `.claude/team/mrspock222.md`.
+- **Merge abgebrochen, nicht aufgelöst.** Ein Merge hätte die 7 alten Commits mit den `Co-Authored-By`-Zeilen und den privaten E-Mail-Adressen zurück nach `dev` gebracht (siehe `mrspock222.md`, 11.12.). Die alten Commits waren inhaltlich identisch mit den umgeschriebenen, neu war nur der eine Commit vom 05.12.
+- **Stattdessen:** lokalen `dev` auf `origin/dev` gesetzt und den Commit vom 05.12. darauf neu angewendet, mit GitHub-noreply-Adresse, ohne `Co-Authored-By`-Zeile, Datum unverändert.
+- **Konflikte dabei aufgelöst:**
+  - `docs/PLAN.md` nennt jetzt alle vier Mockup-Links: Figma-Team-Datei, älterer Entwurf in Noahs Drafts, klickbare Browser-Version, Mockup v2.
+  - In dieser Datei bleiben beide Einträge erhalten (11.12. Kurzdoku, 05.12. UI-Mockup).
+  - `mrspock222.md` ist unverändert der Stand von `origin/dev`.
+
+**Offen:**
+- Auf dem Linux-Rechner steht `git config --global user.email` noch auf einer privaten Adresse. Die Commits dieser Session wurden nur per Einzelbefehl mit der noreply-Adresse erstellt. Noah muss die Einstellung dort noch umstellen.
+- Die GitHub CLI (`gh`) ist auf dem Linux-Rechner nicht installiert. Wer arbeitet, wurde über `git config user.name` bestimmt.
+
 ## 2026-12-11 – Kurzdoku für Abgabe Teil 1 (Word)
 
 - **Kurzdoku** als `docs/Kurzdoku_Teil1.docx` erstellt: zunächst 4 Seiten A4, Abschnitt 1 „Projektidee“ (Thema, Idee, Zielgruppe, Funktionen, Abgrenzung, typischer Ablauf) und Abschnitt 2 „Das Mock-Up“ (Bausteine und Farben, dann je Screen ein Screenshot mit Beschreibung: Start / Import, Editor, Export-Dialog).
 - **Ohne Technik.** Die Aufgabenstellung verlangt für Mock-Up und Kurzdoku ausdrücklich „KEINE TECHNIK“ und höchstens 3–4 Seiten. Tech-Stack, Architektur, Datenmodell, Zeitplan und Risiken stehen deshalb nicht in der Kurzdoku. Das weicht bewusst von der Gliederung in `docs/PLAN.md`, Abschnitt 8, ab, die noch Architektur und Tech-Stack vorsah.
-- **Screenshots** stammen aus der Figma-Datei „VRM-Animationseditor – UI-Mockup“ (https://www.figma.com/design/a7t2Oq0KUqKs4wHZmGV0rY), Stand 11.12.2026. Das ist eine andere Datei als die in `docs/PLAN.md` verlinkte; sie enthält zusätzlich einen Frame „Komponenten“ (Icons, Button, Baum-Eintrag, Rotations-Slider, Checkbox, Keyframe-Raute, Projekt-Karte).
+- **Screenshots** stammen aus der Figma-Datei „VRM-Animationseditor – UI-Mockup“ (https://www.figma.com/design/a7t2Oq0KUqKs4wHZmGV0rY), Stand 11.12.2026. Diese Datei ist seit dem 11.12. auch oben in `docs/PLAN.md` verlinkt (der Link stammt aus dem Commit vom 05.12., der erst jetzt gepusht wurde); gegenüber dem älteren Entwurf enthält sie zusätzlich einen Frame „Komponenten“ (Icons, Button, Baum-Eintrag, Rotations-Slider, Checkbox, Keyframe-Raute, Projekt-Karte).
 - **Technische Hinweise aus dem Mock-Up entfernt** (in Figma, auf Wunsch von Noah): die Fußnote „Projekte liegen auf dem Server (REST-API) …“ auf der Startseite, die Quaternion-Zeile und der technische Knochenname `rightUpperArm` in der Parameter-Leiste (Editor und Export-Screen). Im Export-Dialog heißt es statt „Läuft mit three-vrm und VRM-fähigen Apps“ jetzt „Läuft in VRM-fähigen Apps“; der Dialog wurde danach wieder vertikal zentriert. Der Stand davor ist in der Figma-Versionshistorie als „Vor dem Entfernen der technischen Hinweise“ gesichert. Die Screenshots in der Kurzdoku zeigen den bereinigten Stand.
 - Die Word-Datei wurde per Skript erzeugt (python-docx), das Skript liegt nicht im Repo. Änderungen direkt in Word vornehmen.
 - **Commits ohne Claude als Co-Autor.** Noah will keine `Co-Authored-By`-Zeile für Claude. Die Zeile wurde aus dem ersten Kurzdoku-Commit entfernt. Kurz danach hat @MrSpock222 die gesamte Historie von `dev` umgeschrieben (siehe `mrspock222.md`, 11.12.); die Kurzdoku-Commits heißen seitdem `7252b06` und `43ffe86`.
