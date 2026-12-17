@@ -16,7 +16,11 @@
 		<aside class="left"><SkeletonPanel /></aside>
 		<!-- A's viewport (#lib/viewer/Viewport.svelte) goes here. -->
 		<section class="viewport" aria-label="3D view">
-			<p>3D view</p>
+			{#if editor.avatarFile}
+				<p>3D view: {editor.avatarFile.name}</p>
+			{:else}
+				<p>3D view (no avatar)</p>
+			{/if}
 		</section>
 		<aside class="right"><ParameterPanel /></aside>
 		<div class="timeline"><TimelinePanel /></div>
