@@ -2,6 +2,22 @@
 
 Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – Noahs SvelteKit-Projekt geprüft, .gitattributes, Node 26
+
+**Warum:** Beim Prüfen von Noahs Commits (SvelteKit-Projekt in `client/`) liefen Typcheck, Tests und Build durch, aber unter Windows gab es zwei Probleme:
+- `npm ci` brach mit Node 25.9 ab: Vitest 5 verlangt Node 22, 24 oder ab 26, und `client/.npmrc` setzt `engine-strict=true`.
+- `npm run lint` scheiterte an Prettier, weil Git unter Windows mit `core.autocrlf=true` CRLF auscheckt und Prettier LF erwartet. Im Repo selbst stehen LF.
+
+**Was gemacht wurde:**
+- `.gitattributes` im Repo-Root angelegt: `* text=auto eol=lf`, Binärdateien (`.docx`, `.pdf`, Bilder, `.vrm`, `.vrma`, `.glb`, Schriften) als `binary`. Damit checkt Git auf allen Rechnern LF aus. Im Repo selbst musste keine Datei umgewandelt werden.
+- Auf Niklas' Windows-PC Node.js per winget von 25.9.0 auf 26.12.1 aktualisiert und npm global auf 12.2.3 (liegt unter `%APPDATA%\npm`).
+- Danach in `client/` ohne Workarounds geprüft: `npm ci`, `npm run check`, `npm run lint`, `npm test` und `npm run build` laufen fehlerfrei durch.
+
+**Offen:**
+- Wer schon ausgecheckt hat, bekommt LF erst nach einem frischen Auschecken (bei sauberem Arbeitsstand: `git rm -q --cached -r . && git reset -q --hard`).
+- Vorschlag: Node-Version in `client/package.json` (`engines`) oder einer `.nvmrc` festhalten, damit alle Node 24 oder 26 nutzen.
+- Aus Noahs Projekt noch übrig: Warnung `adapter_fallback_overwrites` (`prerender = true` in `+layout.ts` streichen), Reste der Vorlage (Startseite, `src/lib/vitest-examples/`, `client/README.md`).
+
 ## 2026-12-17 – .gitignore angelegt
 
 **Warum:** Bisher gab es keine `.gitignore`. Der Ordner `.idea/` von JetBrains tauchte als neue Datei in `git status` auf, und Noah hatte in seiner Datei offen gelassen, dass Word-Sperrdateien nicht committet werden sollen.
