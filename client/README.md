@@ -1,54 +1,35 @@
-# sv
+# client – frontend of the VRM Animation Editor
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+SvelteKit in SPA mode (`adapter-static` with a fallback page, `ssr = false`). Everything runs in the browser.
 
-## Creating a project
+## Requirements
 
-If you're seeing this, you've probably already done this step. Congrats!
+Node.js 24 or 26. With Node 25, `npm ci` fails because Vitest 5 does not support it.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Commands
 
-To recreate this project with the same configuration:
+Run all commands inside `client/`.
 
-```sh
-# recreate this project
-npx sv@1.10.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit" sveltekit-adapter="adapter:static" --install npm client
-```
+| Command          | Purpose                                |
+| ---------------- | -------------------------------------- |
+| `npm ci`         | Install dependencies                   |
+| `npm run dev`    | Start the dev server                   |
+| `npm run check`  | Type check                             |
+| `npm run lint`   | Check formatting (Prettier) and ESLint |
+| `npm run format` | Fix formatting                         |
+| `npm test`       | Run the tests once                     |
+| `npm run build`  | Build static files into `build/`       |
 
-## Adding features
+Before every push: `npm run check`, `npm run lint` and `npm test`.
 
-Add features to your project with `sv add`:
+## Structure
 
-```sh
-npx sv add
-```
+| Path                                    | Content                                                     |
+| --------------------------------------- | ----------------------------------------------------------- |
+| `src/routes/+page.svelte`               | Start page                                                  |
+| `src/routes/projects/[id]/+page.svelte` | Editor: toolbar, skeleton, 3D view, parameters, timeline    |
+| `src/lib/state/editor.svelte.ts`        | Central editor state (project, avatar, selected bone, time) |
+| `src/lib/components/editor/`            | Editor areas                                                |
+| `src/app.css`                           | Base colours and spacing as CSS variables                   |
 
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
+Imports from `src/lib` go through `#lib/...`. TypeScript files are imported with a `.js` extension, e.g. `#lib/state/editor.svelte.js`.
