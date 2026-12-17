@@ -1,70 +1,70 @@
 /**
- * Datenmodell der Animation und Vertrag zwischen den Rollen (siehe docs/PLAN.md, Abschnitt 4 und 6).
+ * Animation data model and the contract between roles (see docs/PLAN.md, sections 4 and 6).
  *
- * Konventionen:
- * - Zeiten sind in Sekunden angegeben, gemessen vom Anfang der Animation.
- * - Rotationen sind lokale Rotationen der normalisierten Humanoid-Knochen von three-vrm
- *   (`vrm.humanoid.getNormalizedBoneNode(bone).quaternion`), als Quaternion in der
- *   Reihenfolge von three.js: [x, y, z, w].
+ * Conventions:
+ * - Times are in seconds from the start of the animation.
+ * - Rotations are local rotations of the normalized humanoid bones of three-vrm
+ *   (`vrm.humanoid.getNormalizedBoneNode(bone).quaternion`), stored as quaternions in
+ *   three.js order: [x, y, z, w].
  */
 
 import type { VRMHumanBoneName } from '@pixiv/three-vrm';
 
 export type { VRMHumanBoneName };
 
-/** Quaternion in der Reihenfolge von three.js: [x, y, z, w]. */
+/** Quaternion in three.js order: [x, y, z, w]. */
 export type Quat = [x: number, y: number, z: number, w: number];
 
-/** Rotationen der normalisierten Humanoid-Knochen. Fehlt ein Knochen, bleibt er in der Ruhepose. */
+/** Rotations of the normalized humanoid bones. A missing bone stays in its rest pose. */
 export type Pose = Partial<Record<VRMHumanBoneName, Quat>>;
 
 /**
- * Übergang von einem Keyframe zum nächsten. Das Easing eines Keyframes gilt für den Abschnitt
- * bis zum folgenden Keyframe derselben Spur.
- * - `linear`: gleichmäßig
- * - `easeInOut`: langsam los, schneller, langsam an
- * - `step`: der Wert bleibt bis zum nächsten Keyframe stehen und springt dann
+ * Transition from one keyframe to the next. A keyframe's easing applies to the segment up to
+ * the following keyframe of the same track.
+ * - `linear`: constant speed
+ * - `easeInOut`: starts slow, speeds up, ends slow
+ * - `step`: holds the value until the next keyframe, then jumps
  */
 export type Easing = 'linear' | 'easeInOut' | 'step';
 
 export interface Keyframe {
-	/** Zeitpunkt in Sekunden, 0 bis `AnimationProject.duration`. */
+	/** Time in seconds, from 0 to `AnimationProject.duration`. */
 	time: number;
 	rotation: Quat;
 	easing: Easing;
 }
 
 /**
- * Alle Keyframes eines Knochens. Pro Knochen gibt es höchstens eine Spur.
- * Die Keyframes sind nach `time` aufsteigend sortiert, und jeder Zeitpunkt kommt nur einmal vor.
+ * All keyframes of one bone. There is at most one track per bone.
+ * Keyframes are sorted by `time` in ascending order, and each time occurs only once.
  */
 export interface Track {
 	bone: VRMHumanBoneName;
 	keyframes: Keyframe[];
 }
 
-/** Eintrag der Pose-Bibliothek. */
+/** Entry in the pose library. */
 export interface SavedPose {
 	name: string;
 	bones: Pose;
 }
 
-/** Verweis auf den Avatar, mit dem das Projekt bearbeitet wird. */
+/** Reference to the avatar the project is edited with. */
 export interface AvatarRef {
 	id: string;
 	fileName: string;
 }
 
 export interface AnimationProject {
-	/** Version des Dateiformats. Ändert sich das Format, wird sie erhöht. */
+	/** File format version. Increase it when the format changes. */
 	version: 1;
 	name: string;
 	avatar: AvatarRef;
-	/** Bilder pro Sekunde, z. B. 30. Bestimmt das Raster der Timeline und den Export. */
+	/** Frames per second, e.g. 30. Sets the timeline grid and the export frame rate. */
 	fps: number;
-	/** Länge der Animation in Sekunden. */
+	/** Length of the animation in seconds. */
 	duration: number;
 	tracks: Track[];
-	/** Pose-Bibliothek. */
+	/** Pose library. */
 	poses: SavedPose[];
 }
