@@ -2,6 +2,27 @@
 
 Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – Rolle C: Store, Layout und Routen (Branch `feat/layout`)
+
+**Warum:** Rollen sind seit 17.12. verteilt (`docs/PLAN.md`, Abschnitt 6). Noah hat Rolle C (App-Rahmen) und hat damit die Iteration-1-Aufgaben „Store“, „Aufräumen“ und „Layout mit Routen“.
+
+**Was gebaut wurde** (Branch `feat/layout`, PR nach `dev`):
+- **Zentraler Store** `client/src/lib/state/editor.svelte.ts` (Svelte-5-Runes, Klasse `EditorState`, Instanz `editor`): Projekt (`project`), Avatar (`vrm`, als `$state.raw`, damit Svelte das Three.js-Objekt nicht in Proxys packt), gewählter Knochen (`selectedBone`), Zeit (`currentTime`), abgeleitete Knochenliste (`bones`). Methoden `newProject`, `setAvatar`, `selectBone`, `setTime` (begrenzt auf 0 bis Projektlänge), `close`. Tests in `editor.spec.ts`.
+- **Vorläufige Typen** (`AnimationProject`, `Track`, `Keyframe`, `Quat`, `SavedPose`) stehen nach `PLAN.md` Abschnitt 4 im Store, weil `client/src/lib/animation/types.ts` von B noch fehlt. Diese Datei hat Noah bewusst nicht angelegt, um B nicht in die Quere zu kommen.
+- **Routen:** `/` (Startseite mit Platzhalter für Drag & Drop, Button „New project“) und `/projects/[id]` (Editor). Ohne gespeicherte Projekte ist ein Projekt nur bis zum Neuladen offen, danach zeigt der Editor „This project is not open.“ mit Link zur Startseite.
+- **Editor-Layout nach Mockup** als CSS-Grid: oben Werkzeugleiste, links Skelett und Posen, Mitte Platz für den Viewport, rechts Parameter, unten Timeline. Unter 900 px Breite stehen die Bereiche untereinander. Jeder Bereich ist eine eigene Komponente in `client/src/lib/components/editor/` (`Toolbar`, `SkeletonPanel`, `ParameterPanel`, `TimelinePanel`), damit A und B ihre Teile ändern können, ohne dieselbe Datei anzufassen. Die Skelett-Liste zeigt schon die Knochen aus `editor.bones` und setzt per Klick `selectedBone`.
+- **Gestaltung:** neutrale Farben als CSS-Variablen in `client/src/app.css`, weil noch offen ist, ob altes Mockup oder Mockup v2.
+- **Aufgeräumt:** `prerender = true` aus `+layout.ts` gestrichen (Build jetzt ohne Warnung), Startseite der Vorlage ersetzt, `client/README.md` durch eigene Anleitung ersetzt. `src/lib/vitest-examples/` bleibt wie vereinbart, bis Bs erster Test auf `dev` ist.
+- **Sprache im Code:** Kommentare, Testnamen, Oberflächentexte, `client/README.md` und Commit-Nachrichten auf Englisch (auf Noahs Wunsch). Die Seite hat `lang="en"`. Team-Dateien und `docs/` bleiben deutsch.
+- **Hinweis für alle:** `#lib`-Importe von TypeScript-Dateien brauchen die Endung `.js` (z. B. `#lib/state/editor.svelte.js`), sonst findet `svelte-check` sie nicht.
+- `npm run check`, `npm run lint`, `npm test` und `npm run build` laufen fehlerfrei. Im Browser durchgeklickt wurde es noch nicht.
+
+**Offen:**
+- Vorläufige Typen im Store durch Import aus `#lib/animation/types.js` ersetzen, sobald B sie gepusht hat.
+- Viewport von A an der markierten Stelle in `routes/projects/[id]/+page.svelte` einsetzen und `editor.setAvatar(vrm)` aufrufen (Zusammenstecken, „alle“).
+- Drag & Drop auf der Startseite ist nur ein Platzhalter.
+- Gestaltung: altes Mockup oder Mockup v2 im Team entscheiden, dann die Variablen in `app.css` anpassen.
+
 ## 2026-12-17 – SvelteKit-Projekt in `client/`, Git-E-Mail korrigiert, Push
 
 - **SvelteKit-Projekt** liegt jetzt in `client/` (Commit „SvelteKit-Projekt in client/ angelegt“). Es enthält `adapter-static`, TypeScript, ESLint, Prettier und Vitest. Die Svelte-Konfiguration steht in `client/vite.config.ts`, eine `svelte.config.js` gibt es nicht. `client/src/routes/+layout.ts` setzt `prerender = true`.

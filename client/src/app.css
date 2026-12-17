@@ -1,0 +1,66 @@
+/*
+ * Base colours and spacing. The visual design is still open (old mockup or
+ * mockup v2), so these are neutral values kept as variables that can later be
+ * swapped in one place.
+ */
+:root {
+	--bg: #f4f4f2;
+	--panel: #ffffff;
+	--panel-muted: #ececea;
+	--border: #d6d6d2;
+	--text: #222222;
+	--text-muted: #6b6b68;
+	--accent: #2f5fd0;
+	--accent-soft: #dfe7fb;
+
+	--gap: 1px;
+	--pad: 0.75rem;
+	--radius: 6px;
+
+	font-family: system-ui, sans-serif;
+	font-size: 14px;
+	color: var(--text);
+	background: var(--bg);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+}
+
+button {
+	font: inherit;
+	padding: 0.35rem 0.75rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--panel);
+	color: inherit;
+	cursor: pointer;
+}
+
+button:disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+
+button.primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #ffffff;
+}
+
+h2 {
+	margin: 0 0 0.5rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
