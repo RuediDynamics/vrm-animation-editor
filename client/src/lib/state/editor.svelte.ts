@@ -1,4 +1,5 @@
-import type { VRM, VRMHumanBoneName } from '@pixiv/three-vrm';
+import { VRMHumanBoneList, type VRM, type VRMHumanBoneName } from '@pixiv/three-vrm';
+import { disposeVrm, loadVrm, VrmLoadError } from '#lib/vrm/loadVrm.js';
 
 // Provisional types from docs/PLAN.md, section 4.
 // Once B (@niklas7986) has added `#lib/animation/types`, delete these
@@ -74,10 +75,20 @@ export class EditorState {
 	vrm = $state.raw<VRM | null>(null);
 
 	/**
-	 * The .vrm file the user picked. A's loader turns it into `vrm`.
+	 * The .vrm file the user picked. `loadAvatar` turns it into `vrm`.
 	 * `$state.raw` because a `File` must not be proxied.
 	 */
 	avatarFile = $state.raw<File | null>(null);
+
+	/** Whether `avatarFile` is being loaded, is shown or could not be loaded. */
+	avatarStatus = $state<'idle' | 'loading' | 'ready' | 'error'>('idle');
+
+	/** Message for the user if the avatar could not be loaded. */
+	avatarError = $state('');
+
+	// Counts loads and resets, so a load that finishes late can tell that its
+	// result is no longer wanted.
+	#loadId = 0;
 
 	/** Bone selected in the skeleton tree, viewport and parameter panel. */
 	selectedBone = $state<VRMHumanBoneName | null>(null);
@@ -85,17 +96,16 @@ export class EditorState {
 	/** Playhead position in seconds. */
 	currentTime = $state(0);
 
-	/** Humanoid bones the loaded avatar actually has. */
+	/** Humanoid bones the loaded avatar actually has, from the hips outwards. */
 	readonly bones = $derived<VRMHumanBoneName[]>(
-		this.vrm ? (Object.keys(this.vrm.humanoid.humanBones) as VRMHumanBoneName[]) : []
+		this.vrm ? VRMHumanBoneList.filter((bone) => this.vrm?.humanoid.humanBones[bone]) : []
 	);
 
 	/** Opens a new, empty project. Returns the ID for the URL. */
 	newProject(name: string, avatarFileName = ''): string {
 		const id = crypto.randomUUID();
 		this.project = { id, data: createProject(name, avatarFileName) };
-		this.avatarFile = null;
-		this.vrm = null;
+		this.#resetAvatar();
 		this.selectedBone = null;
 		this.currentTime = 0;
 		return id;
@@ -108,12 +118,42 @@ export class EditorState {
 	openAvatarFile(file: File): string | null {
 		if (!isVrmFile(file)) return null;
 		const id = this.newProject(projectNameFromFile(file), file.name);
-		this.avatarFile = file;
+		void this.loadAvatar(file);
 		return id;
 	}
 
+	/**
+	 * Loads a .vrm file and shows it as the avatar. If another load or a reset
+	 * happens before this one finishes, its result is thrown away and freed.
+	 */
+	async loadAvatar(file: File): Promise<void> {
+		const loadId = ++this.#loadId;
+		this.avatarFile = file;
+		this.avatarStatus = 'loading';
+		this.avatarError = '';
+
+		try {
+			const vrm = await loadVrm(file);
+			if (loadId !== this.#loadId) {
+				disposeVrm(vrm);
+				return;
+			}
+			this.setAvatar(vrm);
+			this.avatarStatus = 'ready';
+		} catch (error) {
+			if (loadId !== this.#loadId) return;
+			this.setAvatar(null);
+			this.avatarStatus = 'error';
+			this.avatarError =
+				error instanceof VrmLoadError ? error.message : 'The avatar could not be loaded.';
+		}
+	}
+
+	/** Shows `vrm` as the avatar and frees the one shown before. */
 	setAvatar(vrm: VRM | null): void {
+		const previous = this.vrm;
 		this.vrm = vrm;
+		if (previous && previous !== vrm) disposeVrm(previous);
 		if (this.selectedBone && !this.bones.includes(this.selectedBone)) {
 			this.selectedBone = null;
 		}
@@ -132,10 +172,18 @@ export class EditorState {
 	/** Resets everything, e.g. when a project is closed. */
 	close(): void {
 		this.project = null;
-		this.avatarFile = null;
-		this.vrm = null;
+		this.#resetAvatar();
 		this.selectedBone = null;
 		this.currentTime = 0;
+	}
+
+	/** Drops the avatar, frees it and cancels a load that is still running. */
+	#resetAvatar(): void {
+		this.#loadId++;
+		this.avatarFile = null;
+		this.avatarStatus = 'idle';
+		this.avatarError = '';
+		this.setAvatar(null);
 	}
 }
 

@@ -6,6 +6,7 @@
 	import SkeletonPanel from '#lib/components/editor/SkeletonPanel.svelte';
 	import ParameterPanel from '#lib/components/editor/ParameterPanel.svelte';
 	import TimelinePanel from '#lib/components/editor/TimelinePanel.svelte';
+	import Viewport from '#lib/viewer/Viewport.svelte';
 
 	const isOpen = $derived(editor.project?.id === page.params.id);
 </script>
@@ -14,12 +15,14 @@
 	<div class="editor">
 		<div class="toolbar"><Toolbar /></div>
 		<aside class="left"><SkeletonPanel /></aside>
-		<!-- A's viewport (#lib/viewer/Viewport.svelte) goes here. -->
 		<section class="viewport" aria-label="3D view">
-			{#if editor.avatarFile}
-				<p>3D view: {editor.avatarFile.name}</p>
-			{:else}
-				<p>3D view (no avatar)</p>
+			<Viewport vrm={editor.vrm} />
+			{#if editor.avatarStatus === 'loading'}
+				<p class="status">Loading {editor.avatarFile?.name} …</p>
+			{:else if editor.avatarStatus === 'error'}
+				<p class="status error" role="alert">{editor.avatarError}</p>
+			{:else if !editor.vrm}
+				<p class="status">No avatar loaded.</p>
 			{/if}
 		</section>
 		<aside class="right"><ParameterPanel /></aside>
@@ -61,11 +64,28 @@
 	}
 
 	.viewport {
+		--viewport-bg: var(--panel-muted);
 		grid-area: viewport;
-		display: grid;
-		place-items: center;
-		background: var(--panel-muted);
+		position: relative;
+		overflow: hidden;
+	}
+
+	/* Message on top of the 3D view while there is no avatar to show. */
+	.status {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		margin: 0;
+		padding: 0.5rem 1rem;
+		border-radius: var(--radius);
+		background: var(--panel);
 		color: var(--text-muted);
+		pointer-events: none;
+	}
+
+	.status.error {
+		color: #b3261e;
 	}
 
 	.right {
