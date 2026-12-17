@@ -1,0 +1,19 @@
+# Zeilenenden im Repo und beim Auschecken immer LF, auch unter Windows
+# (core.autocrlf=true würde sonst CRLF auschecken, und Prettier meldet dann jede Datei).
+* text=auto eol=lf
+
+# Binärdateien nie umwandeln
+*.docx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.vrm binary
+*.vrma binary
+*.glb binary
+*.fbx binary
+*.woff binary
+*.woff2 binary
