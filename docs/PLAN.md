@@ -15,6 +15,7 @@ Mockup v2 in Figma (Vorschlag mit eigener, heller Gestaltung, gleiche Aufteilung
 | 04.12.2026 | **SvelteKit** im SPA-Modus (`adapter-static`, `ssr = false`), kein reines Svelte |
 | 04.12.2026 | Backend in **Rust** mit **Axum**, falls wir eins brauchen |
 | 04.12.2026 | Ob wir ein Backend brauchen, entscheiden wir erst beim Programmieren |
+| 17.12.2026 | Rollen: A 3D-Ansicht @MrSpock222, B Animation @niklas7986, C App-Rahmen Noah (Details in Abschnitt 6) |
 
 ## 1. Vorgehen in Kürze
 
@@ -128,15 +129,62 @@ Zusätzlich für die Hüfte optional eine Positionsspur (Springen, Hinsetzen).
    - **unten:** nur Timeline und Keyframe-Werkzeuge – Abspielen/Stopp/Schleife, Zeit, Länge, Keyframe setzen/löschen, vorheriger/nächster Keyframe, Interpolation, Spuren pro Knochen mit Keyframe-Rauten und Abspielkopf
 3. **Export-Dialog** – Format wählen (Projekt, VRMA, GLB, Video), Bereich, Dateiname.
 
-## 6. Arbeitsteilung (3 Personen, Vorschlag)
+## 6. Arbeitsteilung
 
-| Person | Schwerpunkt |
-|---|---|
-| A | 3D-Ansicht: VRM laden, Kamera, Knochen-Picking, Gizmo, Posen anwenden |
-| B | Animation: Datenmodell, Keyframes, Interpolation, Playback, Timeline-Komponente |
-| C | App-Rahmen & Backend: UI-Layout, Routing, Store, Undo/Redo, REST-API + Datenbank, Speichern/Laden, Export, Deployment; Doku-Koordination |
+Festgelegt am 17.12.2026 (Vorschlag von Claude im Auftrag von @MrSpock222). Wer tauschen will, spricht es im Team ab und ändert die Tabelle.
+
+| Rolle | Person | Schwerpunkt |
+|---|---|---|
+| A – 3D-Ansicht | Niklas (@MrSpock222) | VRM laden, Szene und Kamera, Knochen-Picking, Gizmo, Posen anwenden und zurücksetzen, Export (`.vrma` bzw. GLB) |
+| B – Animation | Niklas (@niklas7986) | Datenmodell, Keyframes, Interpolation, Playback, Timeline-Komponente |
+| C – App-Rahmen | Noah (@Notschge) | UI-Layout nach Mockup, Routing, zentraler Store, Undo/Redo, Speichern/Laden, Deployment, Backend (falls wir eins bauen) |
+
+Begründung:
+- **Noah → C:** Er hat das Layout im Mockup festgelegt und das SvelteKit-Projekt in `client/` aufgesetzt. Rahmen, Routing und Store bauen direkt darauf auf.
+- **@MrSpock222 → A:** Die 3D-Ansicht ist der erste lauffähige Schritt, auf dem alles andere aufbaut. Der Export kommt zu A statt zu C, weil er wie die 3D-Ansicht auf Three.js und three-vrm aufsetzt. Das entlastet C.
+- **@niklas7986 → B:** Datenmodell und Interpolation lassen sich ohne 3D-Ansicht und ohne Layout entwickeln und mit Vitest testen. So kann B sofort loslegen, ohne auf A oder C zu warten.
 
 Alle: Code-Reviews per Pull Request, Doku-Abschnitte zum eigenen Teil, Poster gemeinsam.
+
+### Schnittstellen zwischen den Rollen
+
+Damit alle parallel arbeiten können, gelten diese Typen als Vertrag (Datei `client/src/lib/animation/types.ts`, legt B als Erstes an):
+
+```ts
+type Quat = [number, number, number, number];
+type Pose = Partial<Record<VRMHumanBoneName, Quat>>; // Rotationen der normalisierten Humanoid-Knochen
+```
+
+- **C → alle:** Der Store hält Projekt, gewählten Knochen und aktuelle Zeit.
+- **B → A:** `sampleAt(project, time): Pose` liefert die Pose zu einem Zeitpunkt.
+- **A → B/C:** `applyPose(vrm, pose)` setzt eine Pose auf den Avatar; `readPose(vrm): Pose` liest die aktuelle Pose (für „Keyframe setzen“).
+
+### Arbeitsweise
+
+- Code auf einem eigenen Branch von `dev` (z. B. `feat/viewport`, `feat/interpolation`, `feat/layout`), Pull Request nach `dev`, eine andere Person schaut drüber.
+- Kleine Änderungen an Doku und Team-Dateien dürfen weiter direkt auf `dev`.
+- Vor jedem Push in `client/`: `npm run check`, `npm run lint`, `npm test`. Node 24 oder 26 (Vitest 5 läuft nicht mit Node 25).
+
+### Iteration 1 (bis 20.12.): wer macht was
+
+| Person | Aufgabe | Fertig, wenn … | Aufwand |
+|---|---|---|---|
+| @MrSpock222 (A) | `client/src/lib/vrm/loadVrm.ts`: `File` mit `GLTFLoader` und `VRMLoaderPlugin` laden, VRM 0.x drehen (`VRMUtils.rotateVRM0`) | eine VRM-0.x- und eine VRM-1.0-Datei laden ohne Fehler und schauen in die gleiche Richtung | 0,5–1 Std. |
+| @MrSpock222 (A) | `client/src/lib/viewer/Viewport.svelte`: Szene, Kamera, `OrbitControls`, Licht, Bodenraster, Render-Loop mit `vrm.update(delta)`, Größenanpassung, Aufräumen beim Entfernen und beim Avatar-Wechsel | Avatar lässt sich drehen und zoomen, ein zweiter Avatar ersetzt den ersten sauber | 2–4 Std. |
+| @niklas7986 (B) | `client/src/lib/animation/types.ts`: Datenmodell aus Abschnitt 4 plus `Pose` (siehe oben) | Typen sind gepusht, A und C können sie importieren | 0,5–1 Std. |
+| @niklas7986 (B) | `client/src/lib/animation/interpolate.ts`: `sampleAt(project, time)` mit Slerp zwischen Keyframes, Easing `linear`/`easeInOut`/`step`, mit Vitest-Tests | Tests für vor dem ersten, zwischen zwei und nach dem letzten Keyframe laufen grün | 2–3 Std. |
+| Noah (C) | Aufräumen: `prerender = true` aus `+layout.ts` streichen, `client/README.md` durch kurze eigene Anleitung ersetzen, Vorlagen-Startseite entfernen. `src/lib/vitest-examples/` erst löschen, wenn Bs erster Test auf `dev` ist (sonst bricht `npm test` mit „No test files found“ ab) | `npm run build` ohne Warnung | 0,5 Std. |
+| Noah (C) | App-Layout nach Mockup mit leeren Bereichen (oben Werkzeugleiste, links Skelett/Posen, Mitte Platz für den Viewport, rechts Parameter, unten Timeline); Routen `/` und `/projects/[id]` | Seiten sind erreichbar, Bereiche stehen an der richtigen Stelle | 2–3 Std. |
+| Noah (C) | Zentraler Store (`client/src/lib/state/editor.svelte.ts`, Svelte-5-Runes): Projekt, Avatar, gewählter Knochen, aktuelle Zeit | Store ist gepusht, A und B können lesen und schreiben | 1 Std. |
+| alle | Zusammenstecken: Datei per Drag & Drop auf der Startseite → Editor mit Viewport und Knochenliste aus `vrm.humanoid` | `.vrm` reinziehen, Avatar drehen und zoomen, links stehen die Humanoid-Knochen | 1–2 Std. gemeinsam |
+
+### Danach (Ausblick je Rolle)
+
+| Iteration | A (@MrSpock222) | B (@niklas7986) | C (Noah) |
+|---|---|---|---|
+| 2: Posen (21.12.–03.01.) | Knochen-Picking per Klick, Gizmo (`TransformControls`), `applyPose`/`readPose`; **`.vrma`-Export früh prototypen** (Risiko, siehe Abschnitt 9) | Keyframe-Operationen im Datenmodell (setzen, verschieben, löschen), Tests | Parameter-Leiste rechts (Slider X/Y/Z an den Store), Pose-Bibliothek links, Undo/Redo |
+| 3: Animation (04.–10.01.) | Pose aus `sampleAt` in jedem Frame anwenden, Leistung prüfen | Timeline-Komponente (Spuren, Rauten, Abspielkopf, Scrubbing), Play/Pause/Loop | Werkzeugleiste, Tastenkürzel; Entscheidung Backend ja/nein |
+| 4: Daten (11.–15.01.) | Export `.vrma`/GLB fertig, Export-Dialog | Import vorhandener `.vrma` (Kann) | Speichern/Laden (Datei und IndexedDB, ggf. API), Projektliste, Deployment |
 
 ## 7. Zeitplan
 

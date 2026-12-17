@@ -2,6 +2,23 @@
 
 Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – Rollen verteilt und Plan für Iteration 1
+
+**Warum:** Die Rollenverteilung war offen. Niklas hat Claude gebeten, einen Plan zu machen und die Rollen zuzuweisen.
+
+**Was festgelegt wurde** (in `docs/PLAN.md`, Abschnitt 6 und „Entschieden“):
+- A – 3D-Ansicht und Export: @MrSpock222
+- B – Animation (Datenmodell, Interpolation, Playback, Timeline): @niklas7986
+- C – App-Rahmen (Layout, Routing, Store, Undo/Redo, Speichern/Laden, Deployment, ggf. Backend): Noah (@Notschge)
+- Der Export ist von C zu A gewandert, weil er auf Three.js und three-vrm aufsetzt.
+- Schnittstellen als Vertrag: `Pose`-Typ in `client/src/lib/animation/types.ts` (legt B an), `sampleAt` (B), `applyPose`/`readPose` (A), zentraler Store (C).
+- Arbeitsweise: Code auf eigenem Branch von `dev`, Pull Request nach `dev`; Doku und Team-Dateien weiter direkt auf `dev`.
+- Aufgabentabelle für Iteration 1 (bis 20.12.) mit Aufwandsschätzung und Ausblick für Iteration 2–4 je Rolle.
+
+**Offen:**
+- Noah und @niklas7986 müssen die Verteilung bestätigen. Wer tauschen will, ändert die Tabelle in `docs/PLAN.md`.
+- Noah soll `src/lib/vitest-examples/` erst löschen, wenn der erste Test von B auf `dev` ist.
+
 ## 2026-12-17 – Noahs SvelteKit-Projekt geprüft, .gitattributes, Node 26
 
 **Warum:** Beim Prüfen von Noahs Commits (SvelteKit-Projekt in `client/`) liefen Typcheck, Tests und Build durch, aber unter Windows gab es zwei Probleme:
