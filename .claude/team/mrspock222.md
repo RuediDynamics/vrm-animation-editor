@@ -16,13 +16,15 @@ Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Ne
 
 **Zum Zeigen:** `cd client`, `npm run dev`, dann http://localhost:5173. Beispielmodelle liegen bei Niklas lokal in `client/static/dev-models/` (nicht im Repo, stehen in `.git/info/exclude`).
 
+**Stand:** Noah hat PR #6 freigegeben und am 17.12. gemergt. Auf `dev` laufen danach `npm run check` und alle 22 Tests fehlerfrei.
+
 **Offen:**
-- Review und Merge von PR #6.
-- Die gemergten Branches `feat/layout`, `feat/dropzone` und `feat/animation-types` liegen noch auf GitHub. Claude durfte sie nicht löschen, das muss jemand von Hand machen.
+- Die gemergten Branches `feat/layout`, `feat/dropzone`, `feat/animation-types` und `feat/editor-viewport` liegen noch auf GitHub. Claude durfte sie nicht löschen, das muss jemand von Hand machen.
 
 ### Hinweise für Claude
 
 - Läuft der Vite-Entwicklungsserver, während mehrere Edits schnell nacheinander in dieselbe Datei gehen, kann er eine halb alte Fassung ausliefern. Vor einem Browser-Test nach solchen Edits den Server neu starten.
+- Am 17.12. stand nach dem Merge von #6 auf Niklas' PC der Branch `dev` schon auf dem Merge-Commit, die Dateien aber noch auf dem alten Stand. `git status` zeigte deshalb gestagte Änderungen, die #6 rückgängig gemacht hätten. Solche Änderungen nicht committen. Erst prüfen, ob sie genau dem alten Commit entsprechen (`git diff --cached --quiet <alter Commit>`), dann mit `git restore --staged --worktree --source=HEAD -- <Dateien>` zurücksetzen.
 
 ## 2026-12-17 – Review-Feedback zu PR #3 umgesetzt, Drag & Drop nach dev (PR #5)
 
