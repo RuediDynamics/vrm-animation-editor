@@ -2,6 +2,21 @@
 
 Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – .gitignore angelegt
+
+**Warum:** Bisher gab es keine `.gitignore`. Der Ordner `.idea/` von JetBrains tauchte als neue Datei in `git status` auf, und Noah hatte in seiner Datei offen gelassen, dass Word-Sperrdateien nicht committet werden sollen.
+
+**Was drin ist:** Standard-Einträge für den beschlossenen Stack und die Arbeitsumgebung:
+- SvelteKit/Node: `node_modules/`, `.svelte-kit/`, `build/`, `dist/`, Logs von npm/yarn/pnpm.
+- Rust: `target/`.
+- `.env` und `.env.*` (außer `.env.example`), weil das Repo öffentlich ist.
+- `.claude/settings.local.json` (persönliche Claude-Einstellungen). `.claude/settings.json` bleibt im Repo.
+- IDEs: `.idea/` komplett, `.vscode/` außer `extensions.json` und `settings.json`.
+- Betriebssysteme: `.DS_Store`, `Thumbs.db`, `Desktop.ini`.
+- Office-Sperrdateien: `~$*`, `~WRL*.tmp`.
+
+**Offen:** Kommt ein Build-Werkzeug mit eigenen Ausgabeordnern dazu, die `.gitignore` ergänzen.
+
 ## 2026-12-11 – Mockup v2 in Figma (Vorschlag)
 
 **Warum:** Niklas wollte ein schöneres Mockup, das nicht nach KI-Vorlage aussieht. Das alte Mockup bleibt unverändert, v2 ist ein zusätzlicher Vorschlag.
