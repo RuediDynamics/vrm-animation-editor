@@ -8,10 +8,11 @@ Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neue
 - **Adapter geändert** (Commit „changed adapter“): `adapter({ fallback: 'index.html' })` ist jetzt `adapter()`, also ohne Fallback-Seite.
 - **Private E-Mail aus den Commits entfernt.** Die drei Commits vom 17.12. (Merge von `origin/dev`, SvelteKit-Projekt, Adapter) hatten Noahs private Adresse als Autor und Committer. Sie wurden vor dem Push lokal per `git filter-branch` auf die GitHub-noreply-Adresse umgeschrieben. Inhalt, Datum und Reihenfolge sind unverändert. `origin/dev` wurde nicht umgeschrieben, ein Force-Push war nicht nötig.
 - **`git config user.email` auf dem Linux-Rechner** steht jetzt im Repo und global auf Noahs noreply-Adresse. Damit ist der offene Punkt vom 11.12. erledigt.
+- **SPA-Modus wiederhergestellt** (nach Hinweis aus einer anderen Claude-Session): Der Commit „changed adapter“ hatte die Fallback-Seite entfernt. Das widersprach der Team-Entscheidung vom 04.12. (`mrspock222.md`: `adapter-static` mit Fallback-Seite, `ssr = false`). Jetzt steht in `client/vite.config.ts` wieder `adapter({ fallback: 'index.html' })`, und `client/src/routes/+layout.ts` enthält zusätzlich `export const ssr = false;`. Der Import war schon `@sveltejs/adapter-static`, `npx sv add` war deshalb nicht nötig. `npm run build` läuft durch.
 - **`.gitignore` geprüft:** `client/node_modules/`, `client/.svelte-kit/`, `client/build/`, `.idea/` (WebStorm-Einstellungen) und `.claude/settings.local.json` werden schon ignoriert, durch die Root-`.gitignore` und `client/.gitignore`. Keine dieser Dateien ist eingecheckt.
 
 **Offen:**
-- **Widerspruch zur Team-Entscheidung vom 04.12.** (`mrspock222.md`): Beschlossen ist SvelteKit im SPA-Modus mit `adapter-static` **mit Fallback-Seite** und `ssr = false`. Jetzt fehlen die Fallback-Seite und `ssr = false`. Ohne Fallback funktionieren dynamische Routen wie `/projects/:id` auf statischem Hosting nicht. Im Team klären, ob die Änderung bleibt; sonst Fallback wieder eintragen und `ssr = false` in `+layout.ts` ergänzen.
+- Beim Build warnt SvelteKit `adapter_fallback_overwrites`: Wegen `prerender = true` in `+layout.ts` wird `build/index.html` erst vorgerendert und dann von der Fallback-Seite überschrieben. Ohne SSR sind beide Dateien eine leere Hülle, die Warnung schadet also nicht. Sie verschwindet, wenn `prerender = true` entfernt wird.
 - Lokaler Sicherungs-Branch `backup/dev-vor-mailfix` (alter Stand mit privater Adresse) nur lokal, nie pushen. Kann gelöscht werden.
 
 ## 2026-12-11 – Kurzdoku: letzte Fassung und PDF
