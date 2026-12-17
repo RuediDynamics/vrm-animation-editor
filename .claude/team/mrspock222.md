@@ -2,6 +2,28 @@
 
 Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – Avatar im Editor anzeigen (PR #6)
+
+**Warum:** Niklas wollte für den 18.12. etwas zeigen können. Bisher stand im Editor nur der Dateiname, der Viewport war noch nicht eingebaut.
+
+**Was gebaut wurde** (Branch `feat/editor-viewport`, PR nach `dev`: https://github.com/RuediDynamics/vrm-animation-editor/pull/6):
+- Store: `loadAvatar(file)` lädt mit `loadVrm`, `openAvatarFile` ruft es auf. Dazu `avatarStatus` und `avatarError` für Lade- und Fehlerhinweise.
+- `setAvatar`, `newProject` und `close` geben alte Avatare mit `disposeVrm` frei (Punkt 3 aus Noahs Review von #3). Überholte Ladevorgänge werden verworfen und freigegeben.
+- Knochenliste immer von der Hüfte nach außen sortiert (`VRMHumanBoneList`). Vorher hing die Reihenfolge von der Datei ab.
+- Editor-Seite: `<Viewport vrm={editor.vrm} />` statt Platzhalter, Hinweis beim Laden und bei Fehlern.
+- 9 neue Tests mit gemocktem `loadVrm`, 22 insgesamt. Im Browser mit AliciaSolid und Seed-san durchgeklickt.
+- Dabei Noahs Dateien (Store, Editor-Seite) geändert. Darauf im PR hingewiesen. Die vorläufigen Typen im Store bleiben bei Noah.
+
+**Zum Zeigen:** `cd client`, `npm run dev`, dann http://localhost:5173. Beispielmodelle liegen bei Niklas lokal in `client/static/dev-models/` (nicht im Repo, stehen in `.git/info/exclude`).
+
+**Offen:**
+- Review und Merge von PR #6.
+- Die gemergten Branches `feat/layout`, `feat/dropzone` und `feat/animation-types` liegen noch auf GitHub. Claude durfte sie nicht löschen, das muss jemand von Hand machen.
+
+### Hinweise für Claude
+
+- Läuft der Vite-Entwicklungsserver, während mehrere Edits schnell nacheinander in dieselbe Datei gehen, kann er eine halb alte Fassung ausliefern. Vor einem Browser-Test nach solchen Edits den Server neu starten.
+
 ## 2026-12-17 – Review-Feedback zu PR #3 umgesetzt, Drag & Drop nach dev (PR #5)
 
 **PR #3 (Viewport):** Noah hat freigegeben und vier Anmerkungen gemacht. Umgesetzt in Commit `4c311c0` auf `feat/viewport`:
