@@ -2,6 +2,27 @@
 
 Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – Review-Feedback zu PR #3 umgesetzt, Drag & Drop nach dev (PR #5)
+
+**PR #3 (Viewport):** Noah hat freigegeben und vier Anmerkungen gemacht. Umgesetzt in Commit `4c311c0` auf `feat/viewport`:
+- Import-Beispiel in der PR-Beschreibung auf `#lib/vrm/loadVrm.js` korrigiert (ohne `.js` scheitert `svelte-check`).
+- Kommentare, Testnamen, Fehlermeldungen von `loadVrm` und `aria-label` auf Englisch umgestellt.
+- `renderer.forceContextLoss()` nach `renderer.dispose()` ergänzt, damit sich beim Wechseln zwischen Projekten keine WebGL-Kontexte ansammeln.
+- `disposeVrm` im Store baut Noah beim Zusammenstecken ein.
+
+**Sprache im Code:** Niklas folgt Noahs Vorschlag: Code und Oberfläche englisch, Doku und Team-Dateien deutsch. @niklas7986 hat PR #4 ebenfalls schon auf englische Kommentare umgestellt.
+
+**PR #5 (Drag & Drop nach `dev`):** #2 wurde in `feat/layout` gemergt, nachdem #1 schon auf `dev` war. GitHub hatte #2 noch nicht auf `dev` umgestellt, deshalb fehlte Noahs Commit `07c46d2` auf `dev`. PR #5 (`feat/dropzone` → `dev`) holt ihn unverändert nach: https://github.com/RuediDynamics/vrm-animation-editor/pull/5
+
+**Offen:**
+- PR #3, #4 und #5 mergen. Danach `feat/layout` und `feat/dropzone` löschen.
+- Zusammenstecken (Viewport in den Editor, Laden aus `editor.avatarFile`, `disposeVrm` im Store).
+
+### Hinweise für Claude
+
+- Gestapelte PRs (Ziel ist ein anderer Feature-Branch) erst mergen, wenn der PR darunter gemergt **und** sein Branch gelöscht ist und GitHub das Ziel auf `dev` umgestellt hat. Sonst landet der Inhalt nur im alten Branch.
+- Code, Kommentare, Testnamen, Oberflächentexte und Commit-Nachrichten auf Englisch. Doku, Team-Dateien und PR-Beschreibungen dürfen deutsch sein.
+
 ## 2026-12-17 – 3D-Ansicht: loadVrm und Viewport (PR #3)
 
 **Was:** Erster Teil von Rolle A auf Branch `feat/viewport`, Pull Request nach `dev`: https://github.com/RuediDynamics/vrm-animation-editor/pull/3
