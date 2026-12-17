@@ -2,6 +2,18 @@
 
 Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – SvelteKit-Projekt in `client/`, Git-E-Mail korrigiert, Push
+
+- **SvelteKit-Projekt** liegt jetzt in `client/` (Commit „SvelteKit-Projekt in client/ angelegt“). Es enthält `adapter-static`, TypeScript, ESLint, Prettier und Vitest. Die Svelte-Konfiguration steht in `client/vite.config.ts`, eine `svelte.config.js` gibt es nicht. `client/src/routes/+layout.ts` setzt `prerender = true`.
+- **Adapter geändert** (Commit „changed adapter“): `adapter({ fallback: 'index.html' })` ist jetzt `adapter()`, also ohne Fallback-Seite.
+- **Private E-Mail aus den Commits entfernt.** Die drei Commits vom 17.12. (Merge von `origin/dev`, SvelteKit-Projekt, Adapter) hatten Noahs private Adresse als Autor und Committer. Sie wurden vor dem Push lokal per `git filter-branch` auf die GitHub-noreply-Adresse umgeschrieben. Inhalt, Datum und Reihenfolge sind unverändert. `origin/dev` wurde nicht umgeschrieben, ein Force-Push war nicht nötig.
+- **`git config user.email` auf dem Linux-Rechner** steht jetzt im Repo und global auf Noahs noreply-Adresse. Damit ist der offene Punkt vom 11.12. erledigt.
+- **`.gitignore` geprüft:** `client/node_modules/`, `client/.svelte-kit/`, `client/build/`, `.idea/` (WebStorm-Einstellungen) und `.claude/settings.local.json` werden schon ignoriert, durch die Root-`.gitignore` und `client/.gitignore`. Keine dieser Dateien ist eingecheckt.
+
+**Offen:**
+- **Widerspruch zur Team-Entscheidung vom 04.12.** (`mrspock222.md`): Beschlossen ist SvelteKit im SPA-Modus mit `adapter-static` **mit Fallback-Seite** und `ssr = false`. Jetzt fehlen die Fallback-Seite und `ssr = false`. Ohne Fallback funktionieren dynamische Routen wie `/projects/:id` auf statischem Hosting nicht. Im Team klären, ob die Änderung bleibt; sonst Fallback wieder eintragen und `ssr = false` in `+layout.ts` ergänzen.
+- Lokaler Sicherungs-Branch `backup/dev-vor-mailfix` (alter Stand mit privater Adresse) nur lokal, nie pushen. Kann gelöscht werden.
+
 ## 2026-12-11 – Kurzdoku: letzte Fassung und PDF
 
 - **Von Noah in Word noch einmal überarbeitet** (`docs/Kurzdoku_Teil1.docx`):
