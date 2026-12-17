@@ -2,6 +2,23 @@
 
 Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – Drag & Drop für `.vrm` auf der Startseite (Branch `feat/dropzone`)
+
+**Warum:** Noahs Teil vom Zusammenstecken in Iteration 1: Datei auf der Startseite annehmen und den Editor öffnen. Laden und Anzeigen des Avatars macht A (@MrSpock222).
+
+**Was gebaut wurde** (Branch `feat/dropzone`, abgezweigt von `feat/layout`, deshalb erst nach dessen PR mergen):
+- **Store** (`client/src/lib/state/editor.svelte.ts`): neues Feld `avatarFile` (gewählte `.vrm`-Datei, `$state.raw`), Methode `openAvatarFile(file)` (prüft die Endung, legt ein Projekt mit dem Dateinamen ohne `.vrm` als Namen an, gibt die ID zurück oder `null`), Hilfsfunktionen `isVrmFile` und `projectNameFromFile`. `newProject` und `close` setzen Avatar-Datei und `vrm` zurück. Tests ergänzt (10 insgesamt).
+- **Komponente** `client/src/lib/components/start/AvatarDropzone.svelte`: Datei hineinziehen oder per „Choose file“ wählen, nur `.vrm` (Prüfung über die Endung), Fehlermeldung bei anderen Dateien, Hervorhebung beim Ziehen.
+- **Startseite:** Dropzone öffnet nach dem Ablegen direkt den Editor. Darunter ein Link „Open the editor without an avatar“, damit man den Editor auch ohne Datei ansehen kann.
+- **Editor:** Die graue 3D-Fläche zeigt vorerst den Dateinamen des Avatars.
+- `npm run check`, `npm run lint`, `npm test` und `npm run build` laufen fehlerfrei.
+
+**Offen:**
+- **Übergabe an A:** Der Viewport von A liest `editor.avatarFile`, lädt daraus mit `loadVrm` die VRM und ruft `editor.setAvatar(vrm)` auf. Danach füllt sich die Skelett-Liste von selbst.
+- Kein Größenlimit für Dateien (im Plan unter Risiken erwähnt). Ergänzen, wenn große Dateien Probleme machen.
+- Nach dem Neuladen ist die Datei weg (wird erst mit Speichern/Autosave gelöst).
+- Beispiel-Avatare auf der Startseite (laut Mockup) fehlen noch.
+
 ## 2026-12-17 – Rolle C: Store, Layout und Routen (Branch `feat/layout`)
 
 **Warum:** Rollen sind seit 17.12. verteilt (`docs/PLAN.md`, Abschnitt 6). Noah hat Rolle C (App-Rahmen) und hat damit die Iteration-1-Aufgaben „Store“, „Aufräumen“ und „Layout mit Routen“.
