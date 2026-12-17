@@ -13,6 +13,17 @@ Entwicklung einer Webapplikation, mit der Animationen für bestehende VRM-Avatar
 
 Nicht Teil der Aufgabe ist das Erstellen oder Verändern der Avatare selbst. Visuelle Gestaltung und technische Umsetzung sind dem Team freigestellt.
 
+## Starten
+
+Voraussetzung: Node.js 24 oder 26. Die App liegt in `client/`, die Befehle funktionieren aber auch im Repo-Root:
+
+```sh
+npm ci --prefix client   # einmalig: Abhängigkeiten installieren
+npm run dev              # Entwicklungsserver auf http://localhost:5173/
+```
+
+Weitere Befehle (`build`, `check`, `lint`, `test`) stehen in `client/README.md`.
+
 ## Termine
 
 | Datum | Meilenstein |

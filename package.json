@@ -1,0 +1,14 @@
+{
+	"name": "vrm-animation-editor",
+	"private": true,
+	"description": "Runs the client scripts from the repo root. The app itself lives in client/.",
+	"scripts": {
+		"dev": "npm --prefix client run dev",
+		"build": "npm --prefix client run build",
+		"preview": "npm --prefix client run preview",
+		"check": "npm --prefix client run check",
+		"lint": "npm --prefix client run lint",
+		"format": "npm --prefix client run format",
+		"test": "npm --prefix client test"
+	}
+}

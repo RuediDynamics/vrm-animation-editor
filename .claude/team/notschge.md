@@ -2,6 +2,19 @@
 
 Was in den Claude-Sessions von @Notschge eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – Reviews #3 und #4, Merge #5, `npm run dev` im Repo-Root
+
+- **Reviews:** PR #3 (Viewport, @MrSpock222) und PR #4 (Typen, @niklas7986) von Noah freigegeben, mit Anmerkungen. Niklas hat alle vier Punkte zu #3 umgesetzt. Für #4 geprüft: Die Typen aus `client/src/lib/animation/types.ts` ersetzen die vorläufigen Typen im Store ohne Änderung (zusammen mit `feat/dropzone` getestet).
+- **Sprache im Code:** Noahs Vorschlag aus dem Review gilt jetzt im Team (so auch in `mrspock222.md`): Code und Oberfläche englisch, Doku, Team-Dateien und PR-Beschreibungen deutsch.
+- **Merges:** #1, #2 (versehentlich nur in `feat/layout`) und #3 hat @MrSpock222 gemergt, #4 und #5 Noah. #5 holt die Dropzone nach `dev`. Alle fünf PRs sind damit auf `dev`.
+- **Hinweis:** Merges über die GitHub-Weboberfläche tragen als Namen den vollen GitHub-Profilnamen (E-Mail bleibt die noreply-Adresse).
+- **`npm run dev` im Repo-Root** scheiterte, weil dort keine `package.json` lag. Neu: `package.json` im Root, die `dev`, `build`, `preview`, `check`, `lint`, `format` und `test` per `npm --prefix client` an `client/` weiterreicht. Abschnitt „Starten“ in `README.md` ergänzt. Branch `chore/root-scripts`.
+- **Gut zu wissen:** Vite 8 startet pro Projekt nur einen Dev-Server („Found another Vite dev process …“). Läuft schon einer, zuerst den alten beenden.
+
+**Offen:**
+- Alte Branches `feat/layout`, `feat/dropzone`, `feat/viewport`, `feat/animation-types` auf GitHub löschen.
+- Zusammenstecken (Viewport in den Editor, Laden aus `editor.avatarFile`, `disposeVrm` im Store, vorläufige Typen durch Import ersetzen).
+
 ## 2026-12-17 – Drag & Drop für `.vrm` auf der Startseite (Branch `feat/dropzone`)
 
 **Warum:** Noahs Teil vom Zusammenstecken in Iteration 1: Datei auf der Startseite annehmen und den Editor öffnen. Laden und Anzeigen des Avatars macht A (@MrSpock222).
