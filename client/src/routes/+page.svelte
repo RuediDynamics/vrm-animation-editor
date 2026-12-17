@@ -2,10 +2,19 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { editor } from '#lib/state/editor.svelte.js';
+	import AvatarDropzone from '#lib/components/start/AvatarDropzone.svelte';
 
-	function startNewProject() {
-		const id = editor.newProject('New animation');
+	function openEditor(id: string) {
 		void goto(resolve('/projects/[id]', { id }));
+	}
+
+	function onfile(file: File) {
+		const id = editor.openAvatarFile(file);
+		if (id) openEditor(id);
+	}
+
+	function startWithoutAvatar() {
+		openEditor(editor.newProject('New animation'));
 	}
 </script>
 
@@ -15,11 +24,10 @@
 		<p>Load an avatar, set poses, play and export the animation.</p>
 	</header>
 
-	<!-- Placeholder: drag & drop for .vrm comes with the integration step (iteration 1, "all"). -->
-	<section class="dropzone" aria-label="Load avatar">
-		<p>Drop a <strong>.vrm</strong> file here.</p>
-		<button class="primary" onclick={startNewProject}>New project</button>
-	</section>
+	<div class="load">
+		<AvatarDropzone {onfile} />
+		<button class="link" onclick={startWithoutAvatar}>Open the editor without an avatar</button>
+	</div>
 
 	<section class="recent">
 		<h2>Recent projects</h2>
@@ -47,19 +55,17 @@
 		color: var(--text-muted);
 	}
 
-	.dropzone {
+	.load {
 		display: grid;
-		place-items: center;
-		gap: 1rem;
-		min-height: 16rem;
-		padding: 2rem;
-		border: 2px dashed var(--border);
-		border-radius: var(--radius);
-		background: var(--panel);
-		text-align: center;
+		gap: 0.5rem;
 	}
 
-	.dropzone p {
-		margin: 0;
+	.link {
+		justify-self: center;
+		padding: 0;
+		border: none;
+		background: none;
+		color: var(--text-muted);
+		text-decoration: underline;
 	}
 </style>

@@ -49,6 +49,16 @@ export function createProject(name: string, avatarFileName: string): AnimationPr
 	};
 }
 
+/** True if the file looks like a VRM avatar (checked by extension). */
+export function isVrmFile(file: File): boolean {
+	return file.name.toLowerCase().endsWith('.vrm');
+}
+
+/** File name without the `.vrm` extension, used as the default project name. */
+export function projectNameFromFile(file: File): string {
+	return file.name.replace(/\.vrm$/i, '') || 'New animation';
+}
+
 /**
  * Central editor state. All areas (viewport, timeline, panels) read and
  * write here instead of passing data between each other.
@@ -62,6 +72,12 @@ export class EditorState {
 	 * whole Three.js object in proxies. Only ever replace it as a whole.
 	 */
 	vrm = $state.raw<VRM | null>(null);
+
+	/**
+	 * The .vrm file the user picked. A's loader turns it into `vrm`.
+	 * `$state.raw` because a `File` must not be proxied.
+	 */
+	avatarFile = $state.raw<File | null>(null);
 
 	/** Bone selected in the skeleton tree, viewport and parameter panel. */
 	selectedBone = $state<VRMHumanBoneName | null>(null);
@@ -78,8 +94,21 @@ export class EditorState {
 	newProject(name: string, avatarFileName = ''): string {
 		const id = crypto.randomUUID();
 		this.project = { id, data: createProject(name, avatarFileName) };
+		this.avatarFile = null;
+		this.vrm = null;
 		this.selectedBone = null;
 		this.currentTime = 0;
+		return id;
+	}
+
+	/**
+	 * Opens a new project for a dropped or picked .vrm file.
+	 * Returns the project ID, or `null` if the file is not a .vrm.
+	 */
+	openAvatarFile(file: File): string | null {
+		if (!isVrmFile(file)) return null;
+		const id = this.newProject(projectNameFromFile(file), file.name);
+		this.avatarFile = file;
 		return id;
 	}
 
@@ -103,6 +132,7 @@ export class EditorState {
 	/** Resets everything, e.g. when a project is closed. */
 	close(): void {
 		this.project = null;
+		this.avatarFile = null;
 		this.vrm = null;
 		this.selectedBone = null;
 		this.currentTime = 0;
