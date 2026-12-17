@@ -2,6 +2,27 @@
 
 Was in den Claude-Sessions von @MrSpock222 eingerichtet und festgelegt wurde. Neueste Einträge stehen oben. Die Regeln für diese Dateien stehen in `CLAUDE.md`.
 
+## 2026-12-17 – 3D-Ansicht: loadVrm und Viewport (PR #3)
+
+**Was:** Erster Teil von Rolle A auf Branch `feat/viewport`, Pull Request nach `dev`: https://github.com/RuediDynamics/vrm-animation-editor/pull/3
+- `client/src/lib/vrm/loadVrm.ts`: `loadVrm` für VRM 0.x und 1.0, VRM 0.x wird zur Kamera gedreht, `VrmLoadError` mit Meldung zum Anzeigen, `disposeVrm` zum Freigeben. Dazu 3 Tests in `loadVrm.spec.ts`.
+- `client/src/lib/viewer/Viewport.svelte`: Szene, Licht, Bodenraster, `OrbitControls`, Größenanpassung, Render-Loop mit `vrm.update(delta)`, Kamera rahmt den Avatar ein. Props `vrm` und `onframe(delta)`.
+- Im Browser getestet mit Seed-san (VRM 1.0) und AliciaSolid (VRM 0.51).
+
+**Gelernt:**
+- In dieser SvelteKit-Version gibt es `$lib` nicht mehr, Imports heißen `#lib/...`.
+- Ein VRM in Svelte mit `$state.raw` halten, nicht mit `$state` (Proxys vertragen sich nicht mit Three.js).
+
+**Offen:**
+- Review des PRs durch Noah oder @niklas7986.
+- Die Rückseite des Avatars ist recht dunkel. Für das helle Studio aus Mockup v2 später ein Licht von hinten ergänzen.
+- Auf Niklas' PC gibt es eine lokale Testseite `client/src/routes/dev-viewport/` mit Beispielmodellen in `client/static/dev-models/`. Beides steht in `.git/info/exclude` und kommt nicht ins Repo.
+
+### Hinweise für Claude
+
+- Imports in `client/` mit `#lib/...`, nicht `$lib/...`.
+- Three.js- und VRM-Objekte in Svelte-Komponenten mit `$state.raw` halten.
+
 ## 2026-12-17 – Rollen verteilt und Plan für Iteration 1
 
 **Warum:** Die Rollenverteilung war offen. Niklas hat Claude gebeten, einen Plan zu machen und die Rollen zuzuweisen.
