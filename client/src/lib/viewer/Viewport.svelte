@@ -1,12 +1,12 @@
 <!--
-	3D-Ansicht: Szene mit Kamera, Kamera-Steuerung, Licht und Bodenraster.
-	Zeigt das übergebene VRM an und ruft in jedem Frame vrm.update(delta) auf.
+	3D view: scene with camera, orbit controls, lights and a floor grid.
+	Shows the given VRM and calls vrm.update(delta) every frame.
 
-	Die Ansicht gibt das VRM nicht frei, wenn es wechselt. Das macht der Besitzer
-	mit disposeVrm() aus #lib/vrm/loadVrm, sobald er es nicht mehr braucht.
+	The view does not free the VRM when it changes. The owner does that with
+	disposeVrm() from #lib/vrm/loadVrm.js once it no longer needs it.
 
-	Das VRM im Aufrufer mit $state.raw halten, nicht mit $state: $state würde
-	die Three.js-Objekte in Proxys verpacken, und Three.js kommt damit nicht zurecht.
+	Keep the VRM in $state.raw, not $state, in the caller: $state would wrap the
+	Three.js objects in proxies, and Three.js does not work with them.
 -->
 <script lang="ts">
 	import * as THREE from 'three';
@@ -14,9 +14,9 @@
 	import type { VRM } from '@pixiv/three-vrm';
 
 	interface Props {
-		/** Avatar, der angezeigt wird. `null` zeigt nur die leere Bühne. */
+		/** Avatar to show. `null` shows the empty stage. */
 		vrm?: VRM | null;
-		/** Wird in jedem Frame vor dem Rendern aufgerufen, z. B. um eine Pose anzuwenden. */
+		/** Called every frame before rendering, e.g. to apply a pose. */
 		onframe?: (delta: number) => void;
 	}
 
@@ -25,7 +25,7 @@
 	let container = $state<HTMLDivElement>();
 	let canvas = $state<HTMLCanvasElement>();
 
-	// Szene ohne DOM-Bezug: kann sofort angelegt werden.
+	// The scene does not need the DOM, so it can be created right away.
 	const scene = new THREE.Scene();
 
 	const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
@@ -42,15 +42,15 @@
 	let controls: OrbitControls | undefined;
 	let current: VRM | null = null;
 
-	/** Kamera so setzen, dass der ganze Avatar von vorn zu sehen ist. */
+	/** Moves the camera so that the whole avatar is visible from the front. */
 	function frameAvatar(target: VRM) {
 		const box = new THREE.Box3().setFromObject(target.scene);
 		if (box.isEmpty()) return;
 		const size = box.getSize(new THREE.Vector3());
 		const center = box.getCenter(new THREE.Vector3());
 
-		// Waagerecht auf die Hüfte zielen, nicht auf die Mitte der Bounding-Box:
-		// Zubehör wie lange Haare oder Flügel würde den Avatar sonst aus der Mitte schieben.
+		// Aim horizontally at the hips, not at the centre of the bounding box:
+		// accessories such as long hair or wings would push the avatar off-centre.
 		const hips = target.humanoid.getNormalizedBoneNode('hips');
 		if (hips) {
 			const hipsPos = hips.getWorldPosition(new THREE.Vector3());
@@ -59,7 +59,7 @@
 			size.x = 2 * Math.max(box.max.x - center.x, center.x - box.min.x);
 		}
 
-		// Abstand, bei dem Höhe und Breite ins Bild passen, plus etwas Rand.
+		// Distance at which height and width fit into the view, plus some margin.
 		const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
 		const fitHeight = size.y / 2 / tanHalfFov;
 		const fitWidth = size.x / 2 / (tanHalfFov * camera.aspect);
@@ -73,7 +73,7 @@
 		controls?.update();
 	}
 
-	// Renderer, Kamera-Steuerung, Größenanpassung und Render-Loop.
+	// Renderer, orbit controls, resizing and render loop.
 	$effect(() => {
 		if (!canvas || !container) return;
 		const host = container;
@@ -118,10 +118,13 @@
 			orbit.dispose();
 			controls = undefined;
 			renderer.dispose();
+			// Release the WebGL context right away. Browsers only allow about 16 at once,
+			// and switching between projects often would otherwise pile them up.
+			renderer.forceContextLoss();
 		};
 	});
 
-	// Avatar in die Szene hängen und beim Wechsel wieder herausnehmen.
+	// Add the avatar to the scene and remove it again when it changes.
 	$effect(() => {
 		const next = vrm;
 		if (!next) return;
@@ -136,12 +139,12 @@
 		};
 	});
 
-	// Geometrie und Material des Rasters beim Entfernen der Ansicht freigeben.
+	// Free the grid's geometry and material when the view is removed.
 	$effect(() => () => grid.dispose());
 </script>
 
 <div class="viewport" bind:this={container}>
-	<canvas bind:this={canvas} aria-label="3D-Ansicht des Avatars"></canvas>
+	<canvas bind:this={canvas} aria-label="3D view of the avatar"></canvas>
 </div>
 
 <style>
